@@ -1,0 +1,6 @@
+// node tools/ui.mjs W H tag [touch] -> pictures of every menu page
+import { rig } from './rig.mjs'; const [, , w = 1440, h = 810, tag = 'D', touch] = process.argv;
+const store = { id: 'me1', name: 'Cameron', ch: 0, skin: 0, seen: true, skill: 1, st: { holes: 14, birdies: 4, wins: 2, kos: 11, pure: 6, longputt: 14, h_lava: 6, h_snow: 2 }, xp: 460, cups: { lava1: 1, lava2: 2, snow1: 3 }, best: { h1: 4, h2: 3, h3: 5, h17: 2, h18: 4, h19: 3, h21: 6 }, course: process.env.COURSE ?? 'mix' };
+const r = await rig({ w: +w, h: +h, touch: !!touch, store }); const S = async n => { await r.step(.6); await r.shot(`/tmp/ui_${tag}_${n}.png`); }; await S('home'); const go = async (a, n) => { await r.p.click(`#menu [data-a=${a}]`, { timeout: 5000 }).catch(e => console.log(n, e.message.split('\n')[0])); await S(n); };
+await go('modes', 'modes'); await go('back', 'x'); await go('tour', 'tour'); await go('back', 'x'); await go('records', 'rec'); await go('back', 'x'); await go('golfer', 'golf'); await r.p.click('#menu [data-a=tab][data-v=gear]'); await S('gear'); await go('ok', 'x'); await go('friends', 'fr'); await go('back', 'x'); await go('set', 'set'); await go('ok', 'x');
+console.log('errors', r.errs.length); await r.close();

@@ -1,0 +1,7 @@
+// node tools/play.mjs W H tag [touch] -> pictures from inside a round
+import { rig } from './rig.mjs'; import fs from 'fs'; const [, , w = 1440, h = 810, tag = 'D', touch] = process.argv;
+const store = { id: 'me1', name: 'Cameron', ch: 0, skin: 0, seen: true, skill: 1, st: { holes: 14, wins: 2, kos: 11 }, xp: 460, cups: {}, best: {}, course: 'mix' };
+const r = await rig({ w: +w, h: +h, touch: !!touch, store, init: fs.readFileSync('tools/pilot.js', 'utf8') }); const S = async n => { await r.shot(`/tmp/pl_${tag}_${n}.png`); };
+const H = (process.env.HOLES ?? '32,42,53').split(',').map(Number); await r.ev(H => APP.solo({ mode: 'race', twists: true, holes: H, items: 2, bots: 5, botLevel: 1, seed: 9 }), H); await r.step(3); await S('intro'); await r.step(8.2); await S('aim'); await r.ev(() => { window.__auto = true; }); await r.step(4.5); await S('fly'); await r.step(5); await S('run'); await r.step(6); await S('run2');
+for (let i = 0; i < 300; i++) { await r.step(.5); if (await r.ev(() => APP.L.game.phase === 'scores')) break; } await r.step(1.4); await S('score'); await r.ev(() => { window.__auto = true; }); for (let i = 0; i < 200; i++) { await r.step(2); const q = await r.ev(() => [APP.L.game.phase, APP.v.mode]); if (q[1] === 'podium') break; } await r.step(4.4); await S('podium'); console.log(await r.ev(() => JSON.stringify([SAVE.xp, SAVE.st, SAVE.day.done])));
+console.log('errors', r.errs.length); await r.close();
