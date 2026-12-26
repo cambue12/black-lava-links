@@ -1,0 +1,28 @@
+# Course notes
+
+What each hole takes from the real course, and what was made up. Pars and yardages (Hualālai set) come from the build prompt. One on-screen yard is 0.366 m of game ground, so a hole takes 15 to 60 seconds to run.
+
+| Hole | From the real hole | Where from | Invented for the game |
+|---|---|---|---|
+| 1 Aloha Drive | Wide, friendly opener that plays up to a lava flow, bunkers both sides | Prompt | Boost strip, houses |
+| 2 The Sleeping Moʻo | Lava mound in the fairway, uphill approach, bunkers left | Prompt | Ramp over the mound |
+| 3 Ocean Slide | Raised tee, downhill to the ocean, narrow green that slants away | Prompt | Two boost strips, houses |
+| 4 Two Moons | Reachable par 5, double green shared with 8 | Prompt | Boost strip; the wrong cup spits your ball out |
+| 5 Kick the Bank | Water right, hill on the left feeds the middle | Web and prompt | Exact hill height |
+| 6 Hidden Elbow | Dogleg right, sand by the green, long is trouble | Web and prompt | Size of the lava on the corner, steam vent |
+| 7 Needle and Thread | Lava juts in to a gap about 20 yards wide, open green | Web and prompt | Launch pad in the gap, boost strip |
+| 8 Long Moon | Long, downhill, bunker left, falls away right | Prompt | Boost strip |
+| 9 The Long Straight | Long, straight, narrows to the green, often into the wind | Web | Sprinklers, houses, bunker spacing |
+| 10 Right, Then Left | Right, then left; lava and bunkers short-left; wide shallow green | Prompt | Steam vent, boost strip |
+| 11 Ring the Gong | Partly blind approach to a raised green | Prompt | The gong and its free item |
+| 12 Doughnut | Bunker inside a large green, lava left, lava islands in the front bunker | Prompt | Falling coconuts |
+| 13 Black Coast | Sweeps right, lava all down the right, bunkers across the middle | Web and prompt | Steam vent, falling coconuts |
+| 14 Long Black | Uphill, lava the full length of the left | Prompt | Two boost strips, carts |
+| 15 Stepping Stones | Big bend left, lava rocks mid-fairway, bunkers right | Web and prompt | Launch pad, exact rock layout |
+| 16 Into the Trades | Bends right to the ocean, into the wind, bunkers right | Web and prompt | Boost strip |
+| 17 Kahakai | Raised tee, carved lava, long bunker, surf behind | Web, prompt and scene picture | The wave that washes the back edge |
+| 18 Lagoon Home | Tee by the lagoon, bends left round stacked bunkers | Web and prompt | House positions, carts |
+
+Green slopes, contours, pin positions, elevations and wind strengths are estimates everywhere. Anyone who knows the course can correct a hole in `src/sim/holes.ts`: all positions are in yards from the tee.
+
+Web sources: golfpass.com, breakingeighty.com, golfcoursegurus.com, midwestgolfingmagazine.com, top100golfcourses.com. No resort, tour or designer name appears in the game.

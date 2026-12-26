@@ -1,0 +1,19 @@
+{
+ "name": "Black Lava Links",
+ "short_name": "Lava Links",
+ "start_url": "/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#2b86e6",
+ "theme_color": "#2b86e6",
+ "icons": [
+  {
+   "src": "/icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

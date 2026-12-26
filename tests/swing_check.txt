@@ -1,0 +1,8 @@
+nalu  driver palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.5 mm | ok
+nalu  iron   palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.5 mm | ok
+kimo  driver palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.8 mm | ok
+kimo  iron   palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.8 mm | ok
+theo  driver palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.8 mm | ok
+theo  iron   palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.8 mm | ok
+mika  driver palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.4 mm | ok
+mika  iron   palm drift off grip  0.0 mm | face-to-ball gap at impact   0.0 mm | head off line  0.0 mm | face angle  0.0 deg | finger gap mean  2.4 mm | ok

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Lava Links golfers</title>
+<meta name="claude:search" content="An interactive 3D character viewer for a cartoon golf game. Four golfers with ink outlines and two-tone shading stand on a green by the sea. Turn them around, zoom to face or grip, play and scrub golf swings, change expressions, and view silhouettes and detail levels. A model turntable or character sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Lilita+One&display=swap">
+<style>
+:root{--ink:#1a141c;--paper:#fffaf0;--sun:#ffd91f}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#2b86e6;color:var(--ink);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+main{position:relative;flex:1;min-height:0;background:linear-gradient(#2b86e6,#7cc0f0 34%,#bfeaf7 52%)}
+.mono main{background:#f5f2ea}.mono .sky{display:none}
+.sky{position:absolute;inset:0;width:100%;height:56%}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+h1{position:absolute;left:16px;top:12px;margin:0;font:400 clamp(24px,4vw,36px)/1.05 "Lilita One",Figtree,sans-serif;color:var(--paper);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;pointer-events:none}
+#load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:12px 18px;margin:0}
+#tris{position:absolute;right:16px;top:16px;margin:0;font-size:14px;font-weight:700;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:3px 9px;pointer-events:none}
+form{background:var(--paper);border-top:4px solid var(--ink);padding:10px 16px 12px;display:grid;gap:8px 22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;scrollbar-width:none;padding:2px}.wide{grid-column:1/-1}.row b{flex:none;width:58px;font-size:14px}
+button{flex:none;min-height:40px;padding:0 11px;font:700 15px Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:10px;cursor:pointer}
+button:hover{background:#ffeea0}button[aria-pressed=true]{background:var(--sun);box-shadow:inset 0 -3px #e0ab00}
+:focus-visible{outline:3px solid #1f7fd6;outline-offset:2px}
+#scrub{flex:1;min-width:90px;height:40px;accent-color:#1f7fd6}#play{width:76px}
+@media(max-width:1000px){form{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 10px}.row{flex-wrap:nowrap;overflow-x:auto;margin-right:-10px}.wide{grid-column:auto}#tris{top:auto;bottom:10px;right:10px}button{padding:0 11px;font-size:14px}.row b{width:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main><svg class="sky" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#6d8fd0" d="M760 560c170-14 260-96 420-106s300 60 480 106z" opacity=".75"/><path fill="#bcd6f4" d="M-20 560V430c60-50 110-30 140-22 20-90 130-120 190-60 60-120 250-110 280 20 70-20 130 20 140 80 40 10 60 60 60 112z"/><path fill="#fff" d="M-20 560V400c60-40 110-20 150-14 30-80 130-96 186-40 66-110 236-90 262 26 66-14 116 24 122 76 44 14 56 60 56 112z" transform="translate(14 -12)"/><path fill="#fff" d="M1180 420c-6-44 50-66 80-42 24-56 116-52 130 6 40-10 74 8 78 36z"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".9"><path d="M60 150c180-50 380-44 520-8"/><path d="M700 84c170-40 330-26 460 12"/><path d="M1190 190c120-34 260-30 360 0"/></g></svg>
+<canvas id="stage" aria-label="3D view of the golfers. Drag to turn, scroll to zoom."></canvas><h1>Black Lava Links golfers</h1><p id="tris"></p><p id="load">Loading golfers</p></main>
+<form onsubmit="return false">
+<div class="row"><b>Golfer</b><button type="button" data-k="who" data-v="all">All four</button><button type="button" data-k="who" data-v="kimo">Uncle Kimo</button><button type="button" data-k="who" data-v="nalu">Nalu</button><button type="button" data-k="who" data-v="theo">Theo</button><button type="button" data-k="who" data-v="mika">Mika</button></div>
+<div class="row"><b>View</b><button type="button" data-k="view" data-v="front">Front</button><button type="button" data-k="view" data-v="side">Side</button><button type="button" data-k="view" data-v="back">Back</button><button type="button" data-k="view" data-v="face">Face</button><button type="button" data-k="view" data-v="grip">Grip</button><button type="button" id="spin" aria-pressed="false">Turntable</button><button type="button" id="mono" aria-pressed="false">Silhouette</button></div>
+<div class="row"><b>Move</b><button type="button" data-k="move" data-v="signature">Idle</button><button type="button" data-k="move" data-v="swing">Driver swing</button><button type="button" data-k="move" data-v="swing_iron">Iron swing</button><button type="button" data-k="move" data-v="run">Run</button><button type="button" data-k="move" data-v="pose">A-pose</button></div>
+<div class="row"><button type="button" id="play">Pause</button><input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Scrub through the move"><button type="button" id="impact">Impact</button><button type="button" data-k="speed" data-v="1">Full speed</button><button type="button" data-k="speed" data-v="0.2">Slow</button></div>
+<div class="row wide"><b>Face</b><button type="button" data-k="face" data-v="auto">Auto</button><button type="button" data-k="face" data-v="neutral">Neutral</button><button type="button" data-k="face" data-v="blink">Blink</button><button type="button" data-k="face" data-v="smile">Smile</button><button type="button" data-k="face" data-v="laugh">Laugh</button><button type="button" data-k="face" data-v="focus">Focus</button><button type="button" data-k="face" data-v="wince">Wince</button><button type="button" data-k="face" data-v="shock">Shock</button><button type="button" data-k="face" data-v="smirk">Smirk</button><button type="button" data-k="face" data-v="sad">Sad</button><button type="button" data-k="face" data-v="dizzy">Dizzy</button></div>
+<div class="row"><b>Detail</b><button type="button" data-k="lod" data-v="0">Close up</button><button type="button" data-k="lod" data-v="1">Mid range</button><button type="button" data-k="lod" data-v="2">Far away</button></div>
+</form>
+<!--APP--><script type="module" src="/src/viewer.ts"></script><!--/APP-->
+</body></html>
