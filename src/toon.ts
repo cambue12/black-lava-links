@@ -12,7 +12,7 @@ attribute vec4 _tint; varying vec4 vTint; varying vec3 vN; varying vec3 vView;
 #ifdef USE_TEX
 varying vec2 vUvT;
 #endif
-uniform float uTime; uniform vec2 uWind;
+uniform float uTime; uniform vec2 uWind; uniform vec4 uBlast;
 void main(){
   #include <color_vertex>
   #include <beginnormal_vertex>
@@ -25,7 +25,7 @@ void main(){
   #include <morphtarget_vertex>
   #include <skinning_vertex>
   #ifdef SWAY
-  { float ph=instanceMatrix[3].x*.7+instanceMatrix[3].z*.5; float k=max(0.,transformed.y); transformed.xz+=(uWind*.35+vec2(sin(uTime*1.3+ph),cos(uTime*1.1+ph))*(.25+length(uWind)*.35))*k*k*float(SWAY); }
+  { float ph=instanceMatrix[3].x*.7+instanceMatrix[3].z*.5; float k=max(0.,transformed.y); transformed.xz+=(uWind*.35+vec2(sin(uTime*1.3+ph),cos(uTime*1.1+ph))*(.25+length(uWind)*.35))*k*k*float(SWAY); if(uBlast.w>.01){ vec2 bd=instanceMatrix[3].xz-uBlast.xy; float bl=length(bd); float bw=exp(-pow((bl-uBlast.z)/1.1,2.))*uBlast.w; vec3 ld=transpose(mat3(instanceMatrix))*vec3(bd.x,0.,bd.y)/max(bl,.2); transformed.xz+=normalize(ld.xz+1e-4)*bw*min(k*k*float(SWAY),.05); } }
   #endif
   #include <project_vertex>
   #include <worldpos_vertex>
@@ -58,18 +58,22 @@ void main(){
   #endif
   float nl=dot(N,L); float w=fwidth(nl)*.8+.004;
   float lit=smoothstep(.04-w,.04+w,nl);
-  lit*=smoothstep(.45,.55,getShadowMask());
+  bool face=vTint.a>.008&&vTint.a<.03; if(!face) lit*=smoothstep(.45,.55,getShadowMask()); // faces stay clear of hair shadows
   vec3 V=normalize(vView); vec3 H=normalize(L+V);
   float s=dot(N,H); float sw=fwidth(s)+.0015;
-  float hi=vTint.a>.02?smoothstep(-sw,sw,s-(1.-.09*vTint.a))*lit:0.;
+  float hi=vTint.a>.04?smoothstep(-sw,sw,s-(1.-.09*vTint.a))*lit:0.;
   vec3 c=mix(base*vTint.rgb,base,max(lit,uFlat));
   c=mix(c,c+(vec3(1.)-c)*.42,hi);
+  #ifdef RICH
+  { bool skin=vTint.r-vTint.g>.15; float hw=face?.13:.17; float half_=lit*(1.-smoothstep(hw-w,hw+w,nl)); c=mix(c,skin?base*vec3(.955,.835,.79):mix(base*vTint.rgb,base,.58),half_*(1.-uFlat));
+    float f=1.-dot(N,V), rw=fwidth(f)+.004; float rim=smoothstep(.70-rw,.70+rw,f)*smoothstep(.0,.35,nl)*step(vTint.r,.995); c=mix(c,c+(vec3(1.)-c)*.34,rim*(face?.0:1.)); }
+  #endif
   c*=uSun; c=mix(c,uFlash.rgb,uFlash.a);
   gl_FragColor=vec4(mix(c,vec3(.1,.08,.11),uMono),1.);
 }`;
 const INKV = /* glsl */`
 #undef FLIP_SIDED
-attribute float _ink; uniform float uWidth; uniform float uMin; uniform vec2 uRes; varying float vk; uniform float uTime; uniform vec2 uWind;
+attribute float _ink; uniform float uWidth; uniform float uMin; uniform vec2 uRes; varying float vk; uniform float uTime; uniform vec2 uWind; uniform vec4 uBlast;
 #include <common>
 #include <morphtarget_pars_vertex>
 #include <skinning_pars_vertex>
@@ -83,7 +87,7 @@ void main(){
   #include <morphtarget_vertex>
   #include <skinning_vertex>
   #ifdef SWAY
-  { float ph=instanceMatrix[3].x*.7+instanceMatrix[3].z*.5; float k=max(0.,transformed.y); transformed.xz+=(uWind*.35+vec2(sin(uTime*1.3+ph),cos(uTime*1.1+ph))*(.25+length(uWind)*.35))*k*k*float(SWAY); }
+  { float ph=instanceMatrix[3].x*.7+instanceMatrix[3].z*.5; float k=max(0.,transformed.y); transformed.xz+=(uWind*.35+vec2(sin(uTime*1.3+ph),cos(uTime*1.1+ph))*(.25+length(uWind)*.35))*k*k*float(SWAY); if(uBlast.w>.01){ vec2 bd=instanceMatrix[3].xz-uBlast.xy; float bl=length(bd); float bw=exp(-pow((bl-uBlast.z)/1.1,2.))*uBlast.w; vec3 ld=transpose(mat3(instanceMatrix))*vec3(bd.x,0.,bd.y)/max(bl,.2); transformed.xz+=normalize(ld.xz+1e-4)*bw*min(k*k*float(SWAY),.05); } }
   #endif
   #include <project_vertex>
   vec2 n=normalize((projectionMatrix*vec4(normalize(transformedNormal),0.)).xy+1e-6);
@@ -95,11 +99,11 @@ void main(){
 }`.replace('uniform float uWidth;', 'uniform float uWidth; uniform float uZ;');
 const INKF = `uniform vec3 uInk; void main(){ gl_FragColor=vec4(uInk,1.); }`;
 export const res = new THREE.Vector2(1, 1);
-export const shared = { time: { value: 0 }, wind: { value: new THREE.Vector2() }, sun: { value: new THREE.Color(1, 1, 1) } };
+export const shared = { time: { value: 0 }, wind: { value: new THREE.Vector2() }, sun: { value: new THREE.Color(1, 1, 1) }, blast: { value: new THREE.Vector4(0, 0, 0, 0) } };
 const mk = (o: THREE.ShaderMaterialParameters) => new THREE.ShaderMaterial(o);
 export function toonMaterial(map?: THREE.Texture | null, double = false, layer = 0, defs: Record<string, any> = {}) {
   const m = mk({ vertexShader: VERT, fragmentShader: FRAG, lights: true, vertexColors: true, side: double ? THREE.DoubleSide : THREE.FrontSide, defines: { ...(map ? { USE_TEX: '' } : {}), ...defs },
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, { uFlat: { value: 0 }, uMono: { value: 0 }, map: { value: null }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) } }]) }); m.uniforms.uTime = shared.time; m.uniforms.uWind = shared.wind; m.uniforms.uSun = shared.sun;
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, { uFlat: { value: 0 }, uMono: { value: 0 }, map: { value: null }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) } }]) }); m.uniforms.uTime = shared.time; m.uniforms.uWind = shared.wind; m.uniforms.uBlast = shared.blast; m.uniforms.uSun = shared.sun;
   if (map) { map.colorSpace = THREE.NoColorSpace; map.anisotropy = 8; m.uniforms.map.value = map; }
   if (layer) { m.polygonOffset = true; m.polygonOffsetFactor = -layer; m.polygonOffsetUnits = -layer; }
   return m;

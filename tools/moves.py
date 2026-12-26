@@ -20,10 +20,10 @@ class Swing:
 P0=dict(th=0,w=0,ox=0,oy=0,oz=0,hx=0,hy=.03,hz=-.03,hipyaw=0,hipbend=8,chestyaw=0,bend=20,side=0,headyaw=4,headpitch=18,headroll=0,heelL=0,heelR=0,kneeout=.35)
 W_=.070                                                             # stance half-widening
 STYLE={
- 'nalu':dict(top=(-138,-98),fin=(140,100),t=(.45,1.05,1.30,1.75,2.6),off=(-.04,-.14,.02),hop=.07,yaw=(-46,-88,34,8,84,112),loose=0,face=[(0,{}),(.3,{'focus':1}),(1.25,{'focus':1}),(1.36,{'shock':.0,'smile':1}),(2.6,{'smile':1})]),
- 'kimo':dict(top=(-98,-66),fin=(104,72),t=(.40,.85,1.05,1.40,2.4),off=(-.05,-.10,.0),hop=0,yaw=(-26,-58,24,6,52,74),loose=0,face=[(0,{}),(.3,{'focus':1}),(1.0,{'focus':1}),(1.25,{}),(1.6,{'laugh':1}),(2.4,{'laugh':1})]),
- 'theo':dict(top=(-158,-112),fin=(152,112),t=(.40,1.15,1.40,1.80,3.0),off=(-.04,-.18,.03),hop=.0,yaw=(-58,-100,42,16,104,140),loose=1,face=[(0,{}),(.35,{'smile':.0,'focus':.8}),(1.1,{'wince':1}),(1.38,{'wince':1}),(1.55,{'shock':1}),(2.2,{'shock':1}),(2.5,{'smile':1}),(3.0,{'smile':1})]),
- 'mika':dict(top=(-128,-92),fin=(134,96),t=(.50,1.20,1.45,1.90,2.8),off=(-.04,-.13,.02),hop=0,yaw=(-42,-86,38,8,82,106),loose=0,face=[(0,{}),(.4,{'focus':.7}),(1.4,{'focus':.7}),(1.9,{'smirk':1}),(2.8,{'smirk':1})])}
+ 'nalu':dict(top=(-146,-104),fin=(150,108),t=(.45,1.05,1.30,1.75,2.6),off=(-.04,-.14,.02),hop=.07,yaw=(-54,-100,42,8,92,122),loose=0,face=[(0,{}),(.3,{'focus':1}),(1.0,{'grit':1}),(1.28,{'grit':1}),(1.40,{'roar':1}),(1.75,{'roar':1}),(2.1,{'smile':1}),(2.6,{'smile':1})]),
+ 'kimo':dict(top=(-108,-74),fin=(118,82),t=(.40,.85,1.05,1.40,2.4),off=(-.05,-.10,.0),hop=0,yaw=(-32,-70,32,6,62,86),loose=0,face=[(0,{}),(.3,{'focus':1}),(.8,{'grit':1}),(1.04,{'grit':1}),(1.2,{'roar':.8}),(1.6,{'laugh':1}),(2.4,{'laugh':1})]),
+ 'theo':dict(top=(-158,-112),fin=(152,112),t=(.40,1.15,1.40,1.80,3.0),off=(-.04,-.18,.03),hop=.0,yaw=(-58,-100,42,16,104,140),loose=1,face=[(0,{}),(.35,{'smile':.0,'focus':.8}),(1.1,{'grit':1}),(1.38,{'wince':1}),(1.55,{'shock':1}),(2.2,{'shock':1}),(2.5,{'smile':1}),(3.0,{'smile':1})]),
+ 'mika':dict(top=(-136,-98),fin=(144,104),t=(.50,1.20,1.45,1.90,2.8),off=(-.04,-.13,.02),hop=0,yaw=(-48,-96,44,8,90,116),loose=0,face=[(0,{}),(.4,{'focus':.8}),(1.42,{'grit':.8}),(1.55,{'grit':.8}),(1.9,{'smirk':1}),(2.8,{'smirk':1})])}
 def swing(rig,club='driver'):
     n=rig.n;S=STYLE[n];sw=Swing(rig,club);t0,tt,ti,tf,te=S['t'];(a,b),(c,d)=S['top'],S['fin'];ox,oy,oz=S['off'];hb,cb,hi,ci,hf,cf=S['yaw'];lo=S['loose'];T=np.arange(0,int(round(te*FPS))+1)/FPS
     k=1 if club=='driver' else .92;a*=k;c*=k

@@ -40,3 +40,7 @@ Python 3.13 with bpy numpy scipy scikit-image numba fast-simplification cairocff
 
 ## Tuning
 Items: `WEIGHT` in `src/sim/game.ts`. Wind effect and cup: top of `src/sim/ball.ts`. Bar speed: `FILL` in `src/client/main.ts`. Computer golfers: `src/sim/bots.ts`.
+
+## The hit
+
+`src/client/power.ts` holds everything seen at contact: the charge, the freeze, the burst, the shock rings and the burning ball. `Sound.smash` in `src/client/audio.ts` is what you hear. All of it scales with power and strike quality, is picture and sound only, and is toned down by the Less motion setting. `node tools/hitshot.mjs <hole>` films one shot frame by frame.

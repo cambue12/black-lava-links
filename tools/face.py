@@ -2,14 +2,16 @@
 from sculpt import *
 def hexc(h): h=h.lstrip('#');return np.array([int(h[i:i+2],16) for i in(0,2,4)])/255
 INKC=hexc('#1a141c')
-D=dict(rx=.048,rz=.067,top=9.,bot=-9.,tilt=0.,arc=None,sl=0.,arcw=0.,ix=.006,iz=-.002,ir=.0365,pup=.5,bz=0.,ba=0.,bi=0.,      # eyes and brows
+D=dict(ut=.90,rx=.049,rz=.068,top=9.,bot=-9.,tilt=0.,arc=None,sl=0.,arcw=0.,ix=.006,iz=-.002,ir=.0412,pup=.5,bz=0.,ba=0.,bi=0.,      # eyes and brows
        mw=.045,mz=0.,sm=.016,op=0.,wob=0.,sk=0.,round=0.,teeth=1.,dizzy=0.,cheek=0.)
 EX={'neutral':{},
  'blink':dict(arc=-.012,arcw=.052),
  'smile':dict(sm=.024,mw=.064,op=.038,bz=.008,cheek=.5,teeth=1),
  'laugh':dict(arc=.030,arcw=.056,sm=.020,mw=.068,op=.052,bz=.018,cheek=1.),
- 'focus':dict(top=.030,bot=-.056,bz=-.020,ba=-.30,bi=.010,mw=.030,sm=-.004,ir=.033),
+ 'focus':dict(top=.030,bot=-.056,bz=-.020,ba=-.30,bi=.010,mw=.030,sm=-.004,ir=.038),
  'wince':dict(arc=.010,sl=.020,arcw=.050,bz=-.012,ba=-.35,mw=.052,sm=-.020,op=.030,teeth=2,cheek=.6),
+ 'grit':dict(top=.034,bot=-.050,bz=-.024,ba=-.42,bi=.010,ir=.034,mw=.050,sm=-.012,op=.030,teeth=2,cheek=.45),
+ 'roar':dict(top=.040,bz=-.014,ba=-.34,ir=.032,mw=.058,sm=.010,op=.074,cheek=.8),
  'shock':dict(rx=.055,rz=.078,ir=.024,bz=.036,ba=.15,mw=.030,sm=0,op=.064,round=1,teeth=0),
  'smirk':dict(top=.034,bz=.004,ba=-.10,mw=.046,sm=.012,sk=.022,cheek=.25),
  'sad':dict(top=.040,iz=-.012,bz=.004,ba=.42,mw=.046,sm=-.024,op=.012),
@@ -26,7 +28,7 @@ def jawmove(q,e,c):
 def outline(e,s,t,c):
     """eye opening for side s; returns x,z relative to the eye centre"""
     rx,rz=e['rx'],e['rz'];x=np.cos(t)*rx;z=np.sin(t)*rz
-    x=np.sign(x)*rx*np.abs(np.cos(t))**.92
+    x=np.sign(x)*rx*np.abs(np.cos(t))**.88;sn=np.sin(t);z=np.where(sn>0,rz*e['ut']*np.abs(sn)**.80,-rz*np.abs(sn)**1.06)
     if e['arc'] is not None:
         w=e['arcw'];x=np.cos(t)*w;u=x/w
         a=e['arc'];return x,(a*(1-u*u)*1.25-a*.35)+e['sl']*u*s
@@ -71,7 +73,7 @@ def build(P,c):
             if e['arc'] is not None:
                 X,Z=eye(e);return x*0,Z*0+np.median(Z)
             rx,rz=e['rx']-m,e['rz']-m;r=np.sqrt((x/rx)**2+(z/rz)**2);k=np.where(r>1,1/np.maximum(r,1e-6),1);x,z=x*k,z*k
-            return x,np.clip(z,e['bot']+m,min(e['top']+e['tilt']*0,9)-m)
+            return x,np.clip(z,e['bot']+m,min(e['top'],e['rz']*e['ut']+.0015)-m)
         def W(x,z,l,e,rings=2):
             if e['arc'] is None: return fill(s*ex+x,ez+z,rings,l)
             # shut: the white and iris fold flat onto the lash line, so half-closed blends stay clean
@@ -82,7 +84,7 @@ def build(P,c):
             return np.array(o)
         th=c.get('lash',.0085)
         def rim(e):
-            x,z=eye(e);up=sstep(-.3,.8,np.sin(t));w=.0042+th*up
+            x,z=eye(e);up=sstep(-.15,.85,np.sin(t));w=.0028+th*up
             if e['arc'] is not None: w=.0050
             fl=c.get('flick',0)*np.exp(-((t-(.55 if s>0 else np.pi-.55))/.16)**2)*(0 if e['arc'] is not None else 1)
             return W(x+np.cos(t)*(w*.75)+s*fl*.9,z+np.sin(t)*w+fl*.45,.0032,e)
@@ -90,9 +92,9 @@ def build(P,c):
         add(lambda e:W(*eye(e),.0040,e),disc(),hexc('#fffdf8'),(.90,.88,1,0))
         def shade(e):
             x,z=eye(e)
-            if e['arc'] is None: hi=min(e['rz'],e['top']);z=np.maximum(z,hi-.020-.10*0-(x/e['rx'])**2*.012*0)
+            if e['arc'] is None: hi=min(e['rz']*e['ut'],e['top']);z=np.maximum(z,hi-.019-.10*0-(x/e['rx'])**2*.012*0)
             z=np.minimum(z,eye(e)[1]+9) ;x0,z0=eye(e)
-            if e['arc'] is None: k=np.minimum(1,np.sqrt(np.maximum(0,1-(z/e['rz'])**2))*e['rx']/np.maximum(np.abs(x),1e-5));x=x*np.minimum(k,1)
+            if e['arc'] is None: k=np.minimum(1,np.sqrt(np.maximum(0,1-np.minimum(1,np.abs(z)/(e['rz']*e['ut']))**2.5))*e['rx']/np.maximum(np.abs(x),1e-5));x=x*np.minimum(k,1)
             return W(x,z,.0047,e)
         add(shade,disc(),hexc('#cfcbe6'),(.92,.90,1,0))
         def circ(r,ox=0,oz=0,l=.005,ry=1.22,keep=False):
@@ -102,9 +104,10 @@ def build(P,c):
             return f
         ic=[hexc(h) for h in c['iris']]
         add(circ(1.,l=.0053),disc(),ic[0],(.8,.8,.9,0));add(circ(.86,l=.0059),disc(),ic[1],(.8,.8,.9,0))
-        add(circ(.62,0,-.38,.0065,.95),disc(),ic[2],(.85,.85,.92,0))
+        add(circ(.78,0,.50,.0062,.62),disc(),ic[0],(.8,.8,.9,0))                     # lid shadow over the top of the iris
+        add(circ(.60,0,-.42,.0065,.88),disc(),ic[2],(.85,.85,.92,0))
         add(circ(.46,0,.04,.0071),disc(),hexc('#1b1220'),(1,1,1,0))
-        add(circ(.27,-.34,.50,.0080,1.25),disc(),[1,1,1],(1,1,1,0));add(circ(.13,.36,-.46,.0080,1.1),disc(),[1,1,1],(1,1,1,0))
+        add(circ(.31,-.34,.46,.0080,1.25),disc(),[1,1,1],(1,1,1,0));add(circ(.15,.36,-.44,.0080,1.1),disc(),[1,1,1],(1,1,1,0))
         # dizzy spiral
         k=40;u=np.linspace(0,1,k);sf=np.array([[2*i,2*i+2,2*i+3] for i in range(k-1)]+[[2*i,2*i+3,2*i+1] for i in range(k-1)])
         def spiral(e):
@@ -122,6 +125,13 @@ def build(P,c):
             w=bw*(1-.75*np.clip(out,0,1)**1.5)*np.where(np.abs(u)>.99,.55,1)
             o=np.stack([np.c_[x,z-w,np.full(k,.007)],np.c_[x,z+w,np.full(k,.007)]],1).reshape(-1,3);return o
         add(brow,np.r_[bf,bf[:,::-1]],hexc(c['brow']),(.7,.65,.8,0))
+        # crease: a fine fold above the lid
+        kc=11;uc=np.linspace(-1,1,kc);cf=np.array([[2*i,2*i+2,2*i+3] for i in range(kc-1)]+[[2*i,2*i+3,2*i+1] for i in range(kc-1)])
+        def crease(e):
+            up=min(e['top'],e['rz']*e['ut']) if e['arc'] is None else e['rz']*.42
+            x=s*ex+uc*.036+s*.004;z=ez+up+th+.0085-.016*np.abs(uc)**2.2;w=.0015*(1-np.abs(uc)**3)+.0002
+            return np.stack([np.c_[x,z-w,np.full(kc,.0026)],np.c_[x,z+w,np.full(kc,.0026)]],1).reshape(-1,3)
+        add(crease,np.r_[cf,cf[:,::-1]],hexc(c['skin'])*.60,(.85,.8,.85,0))
         # blush: soft edge by vertex colour
         def blush(e):
             x=np.cos(t)*.034;z=np.sin(t)*.019;return fill(s*c.get('bx',.118)+x,mz+.052+z+.008*e['cheek'],2,.0030)
@@ -170,7 +180,8 @@ def build(P,c):
     big=max(names,key=lambda n:0);
     ref={n:np.cross(V[n][f[:,1]]-V[n][f[:,0]],V[n][f[:,2]]-V[n][f[:,0]]) for n in names};stack=np.stack([ref[n] for n in names]);k=np.abs(stack[:,:,1]).argmax(0);sg=stack[k,np.arange(len(f)),1]
     f=np.where((sg>0)[:,None],f[:,::-1],f)
-    n=grad(P.skull,v0+J,.006)
-    m=dict(v=v0+J,f=f,n=n,col=np.concatenate(C),tint=np.concatenate(T),ink=np.zeros(len(v0)))
+    from person import facen
+    n=facen(P,v0+J,grad(P.skull,v0+J,.006))[0]
+    m=dict(v=v0+J,f=f,n=n,col=np.concatenate(C),tint=np.concatenate(T)*[1,1,1,0]+[0,0,0,.0157],ink=np.zeros(len(v0)))
     mor={k:V[k]-v0 for k in names if k!='neutral'}
     return m,mor,es

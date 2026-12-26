@@ -98,7 +98,16 @@ def kimo_hair(P):
         d=hairline(.325,.215,.045,q)*.8
         sb=ell(np.c_[np.abs(q[:,0]),q[:,1:]],(.225,-.045,.165),(.040,.038,.085))       # sideburns
         return smin(d,sb,.03)
-    c=cap(P,.017,reg,1500,bump);out=[(fin(c,'#9aa0ab',(.62,.62,.82,.12)),'scalp')]
+    c=cap(P,.012,reg,900);out=[(fin(c,'#868c99',(.62,.62,.82,0)),'scalp')];rng=np.random.default_rng(4);o=np.array([0,.012,.235])
+    for el,cnt in((86,4),(68,11),(51,17),(34,21),(17,21),(1,18),(-14,14)):                                    # short tight curls, crown to nape
+        for i in range(cnt):
+            a=np.radians(360*(i+.5*(int(el)%4==0)+(.5 if el<40 else 0))/cnt+rng.uniform(-7,7));e=np.radians(el+rng.uniform(-4,4));rd=np.array([np.sin(a)*np.cos(e),-np.cos(a)*np.cos(e),np.sin(e)]);t=.30
+            for _ in range(40): t-=float(P.skull((J+o+rd*t)[None].astype(F))[0])*.9
+            root=o+rd*t
+            if reg(root[None].astype(F))[0]>.006: continue
+            sg=np.array([-rd[1],rd[0],0]);sg/=np.linalg.norm(sg)+1e-6;d=rd*.75+sg*(1 if i%2 else -1)*.9+[0,0,.35 if el>30 else -.25];top=el>40
+            pth,ra=curl(J+root+rd*.004,d,.078 if top else .064,.0330 if top else .0290,5,.011,.9,1.1,rng.uniform(0,6.28),(sg[0]*.4,sg[1]*.4));m=lock(pth,ra,5,.9,.3,.0)
+            k=m['v']-(J+o);k/=np.linalg.norm(k,axis=1,keepdims=True);m['n']=m['n']*.62+k*.62;m['n']/=np.linalg.norm(m['n'],axis=1,keepdims=True);m=fin(m,'#a3a9b4' if (i+int(el))%3 else '#b4bac4',(.62,.62,.82,.16));m['u']=np.zeros(len(m['v']));out.append((m,'scalp'))
     y=P.front(0,.115)
     def mst(p):
         q=p-A(*J);x=np.abs(q[:,0]);yy=P.front(q[:,0],np.full(len(q),.10));s=q[:,1]-yy
@@ -113,18 +122,19 @@ def tuft_set(P,specs,col,tint=HAIRT,sides=5,seg=6,tag='scalp'):
         pth,ra=curl(J+np.array(root),d,L,r,seg,.004,.6,droop,1.,side);m=fin(lock(pth,ra,sides,.62,.1,.0),col,tint);m['u']=np.r_[np.repeat(np.linspace(0,1,seg),sides),0,1];o.append((m,tag))
     return o
 def theo_hair(P):
-    c=cap(P,.016,lambda q:hairline(.330,.13,.035,q,.010)*.8,700);col='#2f1c18';out=[(fin(c,col,HAIRT),'scalp')];w=P.c['hw']
+    c=cap(P,.018,lambda q:hairline(.330,.13,.035,q,.010)*.8,1200,lambda q:-.007*np.abs(np.sin(np.arctan2(q[:,0],-q[:,1])*8+q[:,2]*5))**3);col='#2f1c18';out=[(fin(c,col,HAIRT),'scalp')];w=P.c['hw']
     sp=[]
     for s in(1,-1):
         sp+=[((s*.205*w,-.045,.225),(s*.75,-.25,-.35),.135,.034,1.3,(s*.5,0)),((s*.215*w,-.005,.235),(s*1.,.05,-.25),.150,.036,1.0,(s*.6,0)),((s*.20*w,.09,.215),(s*.85,.4,-.4),.135,.036,1.1,(s*.4,.2)),((s*.150*w,.16,.18),(s*.5,.8,-.5),.125,.036,1.,(s*.3,.2)),((s*.055,.20,.16),(s*.2,1.,-.6),.115,.036,1.2,(s*.3,.2))]
         sp+=[((s*.150*w,-.150,.315),(s*.6,-.6,-.6),.085,.022,1.6,(s*.4,.1)),((s*.080*w,-.185,.335),(s*.45,-.7,-.6),.070,.019,1.6,(s*.5,.2))]
     return out+tuft_set(P,sp,col)
 def mika_hair(P):
-    J=P.J['head'];col='#25222d';T=(.55,.55,.72,.12)
-    def bump(q): a=np.arctan2(q[:,0],-q[:,1]);return .0028*np.sin(a*13)*sstep(.18,.36,q[:,2])
-    c=cap(P,.019,lambda q:hairline(.330,.150,.030,q)*.8,1300,bump);out=[(fin(c,col,T),'scalp')]
+    J=P.J['head'];col='#2b2735';T=(.55,.55,.74,.20)
+    def bump(q): a=np.arctan2(q[:,0],-q[:,1]);return -.0068*np.abs(np.sin(a*9.5+q[:,2]*2.5))**3*sstep(-.02,.10,q[:,1]+.12)
+    c=cap(P,.022,lambda q:hairline(.330,.150,.030,q)*.8,2300,bump);out=[(fin(c,col,T),'scalp')]
     w=P.c['hw'];sp=[]
     for s in(1,-1): sp+=[((s*.196*w,-.105,.315),(s*.28,-.10,-1.),.225,.034,.5,(-s*.32,-.05)),((s*.212*w,-.055,.30),(s*.18,.0,-1.),.165,.032,.4,(-s*.2,.05))]
+    for x,L,sw in((-.118,.112,-.10),(-.070,.098,.10),(-.020,.092,.22),(.032,.100,.30),(.082,.112,.34),(.128,.100,.16)): sp.append(((x*w,-.205+.55*x*x*4,.338),(x*.9+sw,-.42,-.72),L,.030,1.5,(sw*.8,.10)))   # swept fringe under the visor
     out+=tuft_set(P,sp,col,T,6,8)
     # ponytail: root knot, then one full swept mass with carved strand lines
     base=J+np.array([0,.185,.405]);pts=np.array([[0,0,0],[0,.075,.050],[0,.165,.050],[0,.255,.005],[0,.325,-.065],[0,.370,-.140]])+base
@@ -188,6 +198,9 @@ def visor(P):
     bd=(o-A(.32,.44,.14),o+A(.32,.32,.10))
     return [(fin(part(lambda p:np.minimum(band(p),brim(p)),*bd,.0055,1200),'#fffdf8',WHITE),'scalp'),(fin(part(pipe,*bd,.0042,420),'#ff6fa3',CLOTH,.0),'scalp')]
 # ------------------------------------------------------------------ clothes
+def soften(m,fn,e=.017):
+    """light cloth by its broad shape, so folds read as soft shapes and not as broken facets; hems and linings keep their own normals"""
+    g=grad(fn,m['v'],e);d=(g*m['n']).sum(1);k=sstep(.25,.7,d)[:,None];n=m['n']*(1-k)+g*k;m['n']=n/(np.linalg.norm(n,axis=1,keepdims=True)+1e-9);return m
 class Top:
     """torso + sleeves, hollowed at every opening"""
     def __init__(s,P,prof,sl,sr,hem,neck=.074,th=.009,fold=.004,hemw=None,sexp=2.3):
@@ -221,7 +234,8 @@ class Top:
         if not s.sl:                                                                             # armholes
             q=np.c_[np.abs(p[:,0]),p[:,1:]];d=smax(d,-(np.linalg.norm((q-A(*(s.ua+[.030,0,-.022])))*A(1,1.0,.80),axis=1)-.068),.008)
         return d
-    def mesh(s,tris,h=.0062):
+    def mesh(s,tris,h=.0062): return soften(s._mesh(tris,h),s.solid)
+    def _mesh(s,tris,h=.0062):
         b=s.zs;w=max(max(s.rx)+.02,(s.ua+s.ax*(s.sl or 0))[0]+.10 if s.sl else 0);return part(s.f,[-w,-.24,b[0]-.05],[w,.24,b[-1]+.04],h,tris)
     def uv(s,m):
         """per-corner uv: torso unrolled in the upper 70% of the sheet, sleeves below"""
@@ -293,14 +307,15 @@ class Legs:
         return d
     def f(s,p):
         z=p[:,2];d=smax(s.solid(p),np.maximum(s.end-z,z-s.waist),.006);inn=np.maximum(s.solid(p)+s.th,z-(s.end+.05));return np.maximum(d,-inn)
-    def mesh(s,tris,h=.0062): return part(s.f,[-.30,-.24,s.end-.03],[.30,.26,s.waist+.03],h,tris)
-def skirt(P,zt,zb,rt,rb,n,cols,cy=.004,rows=(0,.14,.5,.82,1.),lift=0.):
+    def mesh(s,tris,h=.0062): return soften(s._mesh(tris,h),s.solid)
+    def _mesh(s,tris,h=.0062): return part(s.f,[-.30,-.24,s.end-.03],[.30,.26,s.waist+.03],h,tris)
+def skirt(P,zt,zb,rt,rb,n,cols,cy=.004,rows=(0,.14,.5,.80,.878,.880,.944,.946,1.),lift=0.,band=None):
     """box-pleated skirt, each pleat folded"""
     rows=np.array(rows);a=[];off=[]
-    for i in range(n): b=2*np.pi*i/n;w=2*np.pi/n;a+=[b,b+w*.70,b+w*.86];off+=[1.,1.,-1.6]
+    for i in range(n): b=2*np.pi*i/n;w=2*np.pi/n;a+=[b,b+w*.70,b+w*.86];off+=[1.,1.,-1.25]
     a=np.array(a);off=np.array(off);g=[]
     for r in rows:
-        z=zt+(zb-zt)*r;R=rt+(rb-rt)*r**.82;pl=.0085*min(1,r*1.6+.05);rr=R+off*pl+lift;g.append(np.stack([np.sin(a)*rr,cy-np.cos(a)*rr*.90,np.full(len(a),z)-.004*np.sin(a*3)*r],1))
+        z=zt+(zb-zt)*r;R=rt+(rb-rt)*r**.82;pl=.0072*min(1,r*1.6+.05);rr=R+off*pl+lift;g.append(np.stack([np.sin(a)*rr,cy-np.cos(a)*rr*.90,np.full(len(a),z)-.004*np.sin(a*3)*r],1))
     m=sheet(np.array(g),.007,close=True,flip=True);
     # split normals per pleat face for crisp folds
     v,f=m['v'],m['f'];N=np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]);N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9
@@ -309,7 +324,10 @@ def skirt(P,zt,zb,rt,rb,n,cols,cy=.004,rows=(0,.14,.5,.82,1.),lift=0.):
     m['smooth']=sm[vi[ix]]
     m=fin(m,cols[0],WHITE);inner=vi[ix]>=len(rows)*len(a);m['ink'][:]=.03
     if lift: return m
-    m['col'][inner]=hexc('#cfc9e4');side=np.cross(m['v']*[1,1,0],m['n'])[:,2]/(np.linalg.norm(m['v'][:,:2],axis=1)+1e-9);m['col'][(np.abs(side)>.35)&~inner]=hexc('#d6d0ec');return m
+    if band: rr=(vi[ix]%(len(rows)*len(a)))//len(a);b=(rr>=5)&(rr<=6)
+    m['col'][inner]=hexc('#cfc9e4');side=np.cross(m['v']*[1,1,0],m['n'])[:,2]/(np.linalg.norm(m['v'][:,:2],axis=1)+1e-9);m['col'][(np.abs(side)>.35)&~inner]=hexc('#d6d0ec')
+    if band: m['col'][b&~inner]=hexc(band)
+    return m
 def ring_strip(P,zf,rf,th,col,tint,n=36,h=.012,cy=.004,sy=.9,ink=.5):
     a=np.linspace(0,2*np.pi,n,endpoint=False);g=[]
     for dz in(h/2,-h/2): r=rf(a,dz);g.append(np.stack([np.sin(a)*r,cy-np.cos(a)*r*sy,zf(a)+dz],1))

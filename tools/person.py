@@ -94,6 +94,13 @@ class Person:
         out=h.copy();m=h<.6;m=z<.16
         if m.any(): out[m]=smin(h[m],s.body(p[m]),.022)
         return out
+def facen(P,v,n):
+    """clean cartoon shading: the head is lit as one smooth form, so the shadow edge is a single curve. Ears and a hint of nose keep their own shape."""
+    H=A(*P.J['head']);w=P.c.get('hw',1.);hh=P.c.get('hh',1.);q=(v-H)/np.array([w,1,hh]);r=np.array([.205,.235,.250]);s=(q-np.array([0,.02,.225]))/(r*r);s/=np.linalg.norm(s,axis=1,keepdims=True)+1e-9
+    s[:,2]+=.10;s/=np.linalg.norm(s,axis=1,keepdims=True)
+    k=sstep(-.005,.055,q[:,2]);ear=sstep(.180,.205,np.abs(q[:,0]))*sstep(-.03,.0,q[:,1])*sstep(.30,.26,q[:,2]);k=k*(1-ear)
+    z=P.c.get('nosez',.142);nd=np.linalg.norm((q-np.array([0,P.front(0,z)-.03,z]))/np.array([1.,1.,1.25]),axis=1);k=k*(1-.42*np.exp(-(nd/.030)**2))
+    o=n*(1-k)[:,None]+s*k[:,None];return o/(np.linalg.norm(o,axis=1,keepdims=True)+1e-9),k
 CHARS={
  'nalu':dict(),
  'kimo':dict(leg=.86,shoulder=.200,arm=.98,cov=(.20,0),limb=1.14,hw=1.10,hh=.98,jaw=1.14,hipw=.105,tw=.09,hand=1.5,neck=.070,nose=1.28,torso=1.02),

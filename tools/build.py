@@ -12,10 +12,10 @@ EXTRA['club']='root'
 BONES=list(PARENT)+list(EXTRA);PAR={**PARENT,**EXTRA};IX={b:i for i,b in enumerate(BONES)}
 SKT=(.78,.59,.63,0)
 LOOK={
- 'nalu':dict(skin='#c68448',st=(.80,.60,.62,0),ez=.205,ex=.078,mz=.078,iris=['#3a1f14','#8a5226','#c98a45'],brow='#3a1f1a',browt=.0075,browz=.094,lash=.0065,flick=.010,blush='#ee6a4a',skintint=(.80,.60,.62,0)),
- 'kimo':dict(skin='#bd7443',st=(.78,.60,.62,0),ez=.205,ex=.082,mz=.066,iris=['#2c1a12','#6d4226','#a8703c'],brow='#7f8592',browt=.0125,browl=.047,browz=.094,lash=.0042,base=dict(rx=.045,rz=.060),blush='#e2553c',skintint=(.78,.60,.62,0),ex_neutral=dict(sm=.012,mw=.034),ex_laugh=dict(mw=.062,op=.056)),
- 'theo':dict(skin='#e9b287',st=(.79,.60,.62,0),ez=.205,ex=.080,mz=.078,iris=['#0f4a33','#2f9d62','#8fe0a0'],brow='#2f1c18',browt=.0165,browl=.052,browz=.095,lash=.0045,blush='#f2805f',skintint=(.79,.60,.62,0),ex_smile=dict(sm=.022,mw=.070,op=.046)),
- 'mika':dict(skin='#dc9f6d',st=(.79,.60,.62,0),ez=.202,ex=.077,mz=.078,iris=['#2e1a5e','#6a45b8','#ab8be6'],brow='#25222d',browt=.0075,browz=.092,lash=.0075,flick=.014,blush='#f0705a',skintint=(.79,.60,.62,0),ex_neutral=dict(sm=.011,mw=.034),base=dict(rx=.047,rz=.064)),
+ 'nalu':dict(skin='#c68448',st=(.80,.60,.62,0),ez=.205,ex=.078,mz=.078,iris=['#3a1f14','#8a5226','#c98a45'],brow='#3a1f1a',browt=.0075,browz=.094,lash=.0100,flick=.014,blush='#ee6a4a',skintint=(.80,.60,.62,0)),
+ 'kimo':dict(skin='#bd7443',st=(.78,.60,.62,0),ez=.205,ex=.082,mz=.066,iris=['#2c1a12','#6d4226','#a8703c'],brow='#7f8592',browt=.0125,browl=.047,browz=.094,lash=.0062,base=dict(rx=.045,rz=.060,ir=.0375,ut=.86),blush='#e2553c',skintint=(.78,.60,.62,0),ex_neutral=dict(sm=.012,mw=.034),ex_laugh=dict(mw=.062,op=.056)),
+ 'theo':dict(skin='#e9b287',st=(.79,.60,.62,0),ez=.205,ex=.080,mz=.078,iris=['#0f4a33','#2f9d62','#8fe0a0'],brow='#2f1c18',browt=.0165,browl=.052,browz=.095,lash=.0072,blush='#f2805f',skintint=(.79,.60,.62,0),ex_smile=dict(sm=.022,mw=.070,op=.046)),
+ 'mika':dict(skin='#dc9f6d',st=(.79,.60,.62,0),ez=.202,ex=.077,mz=.078,iris=['#2e1a5e','#6a45b8','#ab8be6'],brow='#25222d',browt=.0075,browz=.092,lash=.0112,flick=.019,blush='#f0705a',skintint=(.79,.60,.62,0),ex_neutral=dict(sm=.011,mw=.034),base=dict(rx=.048,rz=.064,ut=.84)),
 }
 # ---------------------------------------------------------------- textures
 def canvas(w,h,bg):
@@ -70,11 +70,10 @@ def outfit(n,P):
         T=Top(P,[(.535,.106,.088,.004),(.60,.100,.084,.0),(.665,.118,.092,-.002),(.725,.140,.098,.002),(.775,.130,.088,.010),(.812,.088,.072,.014)],.120,[.072,.076,.077,.073],.540,fold=.0045)
         o['top']=(T,T.mesh(1900),[collar(P,T,'#ff8fb8',CLOTH,wid=.036,tip=.022)]+buttons(T,[(0,.755),(0,.725),(0,.697)],.0072,'#fffdf8'))
         rf=lambda r:.118+(.240-.118)*r**.82
-        sk=skirt(P,.572,.312,.118,.240,20,['#fffdf6']);
-        tr=skirt(P,.572,.312,.118,.240,20,['#ff8fb8'],rows=[.885,.945],lift=.0042)
+        sk=skirt(P,.572,.312,.118,.240,20,['#fffdf6'],band='#ff8fb8')
         wb=ring_strip(P,lambda a:np.full(len(a),.566),lambda a,dz:np.full(len(a),.1205),.012,'#fffdf6',WHITE,36,.026)
         L=Legs(P,.55,.365,[(.36,.142,.122),(.47,.138,.116),(.56,.106,.090)],[(.30,.090),(.40,.090),(.50,.084)],fold=0,seat=-.022);sh=L.mesh(520)
-        o['bottom']=[('skirt',sk),('skirt',tr),('skirt',wb),('legs',fin(sh,'#ffc2d8',CLOTH))]
+        o['bottom']=[('skirt',sk),('skirt',wb),('legs',fin(sh,'#ffc2d8',CLOTH))]
         st=dict(upper='#fffdf8',sole='#ff9cc0',stripe='#ff5c97',heel='#ff5c97',lace='#dcd8ea',sock='#fffdf8',sockz=.150)
         o['glove']=1
     if n=='kimo':
@@ -203,7 +202,8 @@ def build(n):
     v=m['v'];hd=np.maximum(sstep(.10,.03,np.linalg.norm(v-(J['hand.L']+J['middle1.L'])/2,axis=1)-.10),sstep(.10,.03,np.linalg.norm(v-(J['hand.R']+J['middle1.R'])/2,axis=1)-.10))
     cov=P.covered(v.astype(F));rg=np.full(len(v),2);rg[hd>.3]=1;up=v[:,2]>H[2]+.005;rg[up]=np.where((v[:,1]<.05)&(v[:,2]<H[2]+.34),0,3)[up];rg[cov|(v[:,2]<.09)]=4
     def tally(f,rg):return {k:int((rg[f]==k).all(1).sum()) for k in range(5)}
-    v,f=decimate_blender(m,rg,[(4,320),(3,620),(2,1050),(1,3000),(0,2900)]);log('body',len(f));nr=grad(P.skin,v,.0026);body=fin(dict(v=v,f=f,n=nr),K['skin'],K['st']);
+    v,f=decimate_blender(m,rg,[(4,320),(3,620),(2,1050),(1,3000),(0,2900)]);log('body',len(f));nr=grad(P.skin,v,.0026);_hd=np.maximum(sstep(.10,.03,np.linalg.norm(v-(J['hand.L']+J['middle1.L'])/2,axis=1)-.10),sstep(.10,.03,np.linalg.norm(v-(J['hand.R']+J['middle1.R'])/2,axis=1)-.10));_b=grad(P.skin,v,.013);nr=nr*_hd[:,None]+_b*(1-_hd)[:,None];nr/=np.linalg.norm(nr,axis=1,keepdims=True)+1e-9;nr,_hk=facen(P,v,nr);body=fin(dict(v=v,f=f,n=nr),K['skin'],K['st']);
+    body['tint'][_hk>.3]=[*K['st'][:3],.0157]                                      # the face ignores hair shadows
     # warm palms, knuckles, ears and nose tip a touch
     sk=hexc(K['skin']);r=np.exp(-(np.linalg.norm(v-(HV+[0,P.front(0,P.c.get('nosez',.142))-.03,P.c.get('nosez',.142)]),axis=1)/.034)**2)
     body['col']=sk*(1-.35*r[:,None])+hexc(K['blush'])*.35*r[:,None]
