@@ -1,6 +1,6 @@
 # Black Lava Links
 
-A browser golf race for one to eight players on 18 seaside lava holes.
+A browser golf race for one to eight players: five courses, 54 holes. Seaside lava, a snowy fjord, a red canyon, neon rooftops and floating islands.
 
 ## Play
     npm install

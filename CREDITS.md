@@ -12,4 +12,4 @@
 
 Heads, hair, clothes, shoes, hats, clubs, face shapes, textures and all animation were made for this project. No motion capture was used.
 
-The course, carts, wildlife, items, sound effects and music were also made for this project. Every sound is generated in code; there are no recordings.
+The courses, carts, scenery, gadgets, wildlife, items, sound effects and music were also made for this project. Every sound is generated in code; there are no recordings.

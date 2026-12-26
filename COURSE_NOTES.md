@@ -26,3 +26,16 @@ What each hole takes from the real course, and what was made up. Pars and yardag
 Green slopes, contours, pin positions, elevations and wind strengths are estimates everywhere. Anyone who knows the course can correct a hole in `src/sim/holes.ts`: all positions are in yards from the tee.
 
 Web sources: golfpass.com, breakingeighty.com, golfcoursegurus.com, midwestgolfingmagazine.com, top100golfcourses.com. No resort, tour or designer name appears in the game.
+
+## The other four courses
+
+Frostbite Fjord (holes 19 to 27), Red Canyon (28 to 36), Neon Rooftops (37 to 45) and Cloud Nine (46 to 54) are entirely made up. No real course, and no other game's course, was used as a model.
+
+| Course | What is different underfoot | What stands on it |
+|---|---|---|
+| Frostbite Fjord | Ice hardly slows a ball, and golfers slide on it | Boost strips, steam vents, cannons |
+| Red Canyon | Canyons that cost a stroke, one bridge over each; red rock kicks balls | Cannons, dust devils, a windmill, a bounce pad |
+| Neon Rooftops | Roof edges are the boundary; long drops between buildings | Portals, bounce pads, boost strips, windmills |
+| Cloud Nine | Low gravity for balls and golfers; clouds bounce. Club distances stay as printed | Bounce pads, a cannon, a portal, windmills |
+
+In the code, a hole's `n` is its number across all courses and `no` is the number shown to players. Positions written `s, l` are yards along the hole and yards right of its centre line.
