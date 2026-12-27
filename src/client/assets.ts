@@ -1,4 +1,4 @@
-import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'; import { gunzipSync } from 'three/examples/jsm/libs/fflate.module.js'; import { srgbColours } from '../toon'; import * as SK from 'three/examples/jsm/utils/SkeletonUtils.js'; import { CAST } from '../sim/cast';
+import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'; import { gunzipSync } from 'three/examples/jsm/libs/fflate.module.js'; import { srgbColours } from '../toon'; import * as SK from 'three/examples/jsm/utils/SkeletonUtils.js'; import { CAST } from '../sim/cast'; import { hatch } from './gull';
 declare global { interface Window { PACK?: Record<string, string>; } }
 export const CHARS = CAST; const BASES = ['nalu', 'kimo', 'theo', 'mika'];
 export const PCOL = ['#ff5c97', '#1f9bff', '#2fbf71', '#8b5cf6', '#ff8a1f', '#00b8b0', '#e5484d', '#f2c200'];
@@ -29,8 +29,9 @@ export const clubGeo: Record<string, THREE.BufferGeometry> = {}; export const pr
 /** float copies so differently packed meshes can be merged */
 const plain = (g: THREE.BufferGeometry) => { const o = new THREE.BufferGeometry(); srgbColours(g); for (const k of ['position', 'normal', 'color', '_tint', '_ink', 'skinIndex', 'skinWeight']) { const a = g.getAttribute(k); if (!a) continue; const f = new Float32Array(a.count * a.itemSize); for (let i = 0; i < a.count; i++) for (let j = 0; j < a.itemSize; j++) f[i * a.itemSize + j] = a.getComponent(i, j); o.setAttribute(k, new THREE.BufferAttribute(f, a.itemSize)); } o.setIndex(g.index); return o; };
 export async function loadAll(tick: (f: number) => void) {
-  const tot = BASES.length + 6; let n = 0; if (!window.PACK) await Promise.all(CHARS.map(async c => { const q = await fetch('/cast/' + c.id + '.bin'); if (q.ok) raw[c.id] = new Uint8Array(await q.arrayBuffer()); })); const t = () => tick(++n / tot);
+  const tot = BASES.length + 7; let n = 0; if (!window.PACK) await Promise.all(CHARS.map(async c => { const q = await fetch('/cast/' + c.id + '.bin'); if (q.ok) raw[c.id] = new Uint8Array(await q.arrayBuffer()); })); const t = () => tick(++n / tot);
   for (const id of BASES) { bases.push(skeleton(await bytes(id + '.rig'))); t(); }
   for (const k of ['driver', 'iron', 'wedge', 'putter']) { const g = await loader.parseAsync(await bytes(`club_${k}.glb`), ''); g.scene.traverse((o: any) => { if (o.isMesh) clubGeo[k] = plain(o.geometry); }); t(); }
+  hatch(await bytes('gull.bin')); t();
   for (const n of ['props', 'props2']) { const g = await loader.parseAsync(await bytes(n + '.glb'), ''); g.scene.updateMatrixWorld(true); g.scene.traverse((o: any) => { if (o.isMesh) props[o.name] = plain(o.geometry); }); t(); }
 }

@@ -1,0 +1,12 @@
+// The seagull from the sky, from the ground, and what it leaves. node tools/gullshot.mjs [touch]
+import { rig } from './rig.mjs'; const T = process.argv[2]; const [w, h] = T === 'land' ? [844, 390] : T ? [390, 844] : [1200, 675]; const r = await rig({ w, h, touch: !!T, store: { id: 'a', name: 'Cameron', seen: true, course: 'mix', st: {}, best: {}, cups: {}, ch: 0, fx: 3 } }); const n = [], tag = T ?? 'pc';
+const S = async k => { const f = `/tmp/gu_${tag}_${k}.png`; await r.shot(f); n.push(f); }; if (T) await r.ev(() => { APP.c.touch = true; });
+await r.ev(() => APP.solo({ mode: 'race', holes: [1, 2], items: 2, bots: 3, botLevel: 0, seed: 4 })); await r.step(10.5);
+await r.ev(() => { const g = APP.L.game, m = g.f.at(170), a = g.P[0]; g.P.forEach((p, i) => { p.mode = 0; p.armed = false; p.strokes = 1; p.imm = 0; p.x = m.x + i * 2.4 - 2; p.z = m.z - 16 - i; p.y = g.f.height(p.x, p.z); p.yaw = 0; }); a.x = m.x; a.z = m.z + 4; a.y = g.f.height(a.x, a.z); a.done = 1; a.time = 5; a.ord = 1; a.ball.st = 3; APP.L.bots && (APP.L.bots.update = () => { }); window.HOLD = () => g.P.slice(1).forEach(p => { p.vx = p.vz = 0; }); });
+await r.step(.3); await S('0ready'); await r.ev(() => APP.c.ride++); await r.step(.12); await S('1takeoff'); await r.step(1.1); await S('2fly');
+// over someone
+await r.ev(() => { const g = APP.L.game, a = g.P[0], b = g.P[2]; a.x = b.x; a.z = b.z + 1.2; a.vx = a.vz = 0; APP.v.yaw = Math.PI; b.mode = 1; b.ball.st = 0; b.ball.x = b.x; b.ball.z = b.z; }); await r.step(.4); await S('3lock');
+await r.ev(() => { APP.c.jump++; }); await r.step(.5); await S('4drop'); await r.step(.45); await S('5splat');
+// from the ground: I am the one being hit
+await r.ev(() => { const g = APP.L.game, a = g.P[0], b = g.P[1]; g.land(a); a.done = 0; a.mode = 0; a.armed = false; a.ball.st = 0; a.ball.x = a.x; a.ball.z = a.z - 30; a.y = g.f.height(a.x, a.z); a.air = false; b.done = 1; b.time = 3; b.x = a.x + 2; b.z = a.z - 9; g.fly(b); b.vx = 0; b.vz = 5; b.yaw = .3; APP.v.yaw = Math.PI; APP.v.pitch = .12; }); await r.step(.8); await S('6above'); await r.ev(() => { const g = APP.L.game; g.splat(g.P[0], g.P[1].id); }); await r.step(.35); await S('7hit'); await r.step(.9); await r.ev(() => { APP.v.yaw = 0; APP.v.cut = true; }); await S('8head');
+console.log('errors', r.errs.length); await r.close(); const { execSync } = await import('child_process'); execSync(`montage ${n.join(' ')} -tile ${T && T !== 'land' ? 5 : 3}x -geometry ${T && T !== 'land' ? 390 : 800}x+4+4 -quality 88 /tmp/gu_${tag}.jpg`);

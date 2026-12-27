@@ -10,7 +10,7 @@ A browser golf race for one to eight players: five courses, 54 holes. Seaside la
 Friends on the same network open your address. `render.yaml` deploys it to Render; any Node host works. `dist/index.html` also runs on its own (solo and pass-and-play; online rooms need the server or the shared page).
 
 ## Keys
-A/D aim, hold Space for power, W/S club. On foot: WASD run, Space jump, F bump, E item, R cart, X step away, M map, T emotes. Touch and gamepads work too.
+A/D aim, hold Space for power, W/S club. On foot: WASD run, Space jump, F bump, E item, R cart (or turn into a seagull once you are in), X step away, M map, T emotes. Touch and gamepads work too.
 
 ## Tests
 | Command | What it does |
@@ -33,6 +33,9 @@ The browser tests expect Chrome at `/usr/bin/google-chrome`.
 | `src/net`, `server` | Prediction, rooms, standalone server |
 | `tools` | Golfer and prop building (Blender/Python), build and tests |
 | `blender` | Editable golfers |
+
+## Seagulls
+In races, teams and knockout, a golfer whose ball is in can press R (or Fly) and turn into a seagull until the hole ends. Space drops, F dashes, R lands. A direct hit covers the target's view and shakes their power bar for a moment; it never moves a ball or costs a stroke, and the same person is safe for seven seconds after. Balls and coconuts knock seagulls out of the sky. Rules are in `src/sim/game.ts` (`fly`, `soar`, `rain`, `splat`), the bird is sculpted by `python tools/cast/gull.py` and moved by `src/client/gull.ts`. `Rules.gulls: false` turns it off.
 
 ## The golfers
 All 36 are in `tools/cast`: `stars.py` (the first four), `humans.py`, `animals.py`, `robots.py`, `odd.py`. Each is a short Python function that adds shapes, colours and a drawn face to one of four skeletons, so every swing, run and cheer works for all of them.

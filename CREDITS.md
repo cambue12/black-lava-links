@@ -15,3 +15,5 @@ Heads, hair, clothes, shoes, hats, clubs, face shapes, textures and all animatio
 The courses, carts, scenery, gadgets, wildlife, items, sound effects and music were also made for this project. Every sound is generated in code; there are no recordings.
 
 Every golfer (36), their names, clothes, faces and lines are original work made for this game with `tools/cast`. Their proportions, joints and skin weights start from the CC0 MakeHuman data listed above. No outside models, pictures or characters were used.
+
+The seagull, its sounds and its club cover are original work made for this game with `tools/cast/gull.py`.
