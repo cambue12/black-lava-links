@@ -53,6 +53,12 @@ Checks: `node tools/test.mjs mini`, `node tools/mini.mjs` (a match on autopilot 
 
 ## Bags and gear
 
-`src/client/gear.ts` is the list of club styles, bags, head covers and charms, with how each is earned: free, from a gear box, or by a feat in `src/client/save.ts`. `src/client/bagmodels.ts` builds every one of them from shapes; `src/client/bagpage.ts` is the page where you look at and dress your bag. A gear box comes after your first hole, then every four holes, and for match wins, daily goals and new levels. A box always holds something you do not have. Gear is for looks only. To add a piece, add it to the end of its list (at most 32 in a list) and give it a case in `bagmodels.ts`.
+`src/client/gear.ts` is the list of club styles, bags, head covers and charms. All but charms are free, from a gear box, or by a feat in `src/client/save.ts`. `src/client/bagmodels.ts` builds every one of them from shapes; `src/client/bagpage.ts` is the page where you look at and dress your bag. A gear box comes after your first hole, then every four holes, and for match wins, daily goals and new levels. A box always holds something you do not have. Bags, covers and club styles are for looks only. To add a piece, add it to the end of its list (at most 32 in a list) and give it a case in `bagmodels.ts`.
 
 `node tools/page.mjs src/bagshot.ts out.png 1600 1000 views.json` draws picture sheets of all of it.
+
+## Charm powers
+
+`src/sim/charms.ts` holds what every charm does at levels 1, 2 and 3; the rules, each player's prediction and the words on the bag page all read that one table. `WORK` in `src/client/save.ts` holds the challenge for each charm and the three counts. Charms are earned by their challenge, not from boxes. Powers never apply to computer golfers, minigolf or the daily hole, and `rules.charms: false` (the Charm powers switch) turns them off for a room.
+
+`node tools/test.mjs charms` checks every power against its words. `node tools/charmpace.mjs 0` plays 15 holes and prints how fast each challenge moves; aim for level 1 in 12 to 25 holes and level 3 in 100 to 170.

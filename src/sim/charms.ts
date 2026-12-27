@@ -1,0 +1,36 @@
+/** What each charm does. The same table drives the referee, every player's own prediction and the words on the bag page, so they can never disagree. */
+export const PK = ['none', 'snap', 'wind', 'coco', 'thaw', 'prick', 'run', 'star', 'xp', 'luck', 'up', 'jump', 'sweet', 'key', 'duck', 'heart', 'slow', 'cup', 'gad', 'mag', 'rough', 'over', 'sand', 'bump'] as const;
+export type Perks = Record<typeof PK[number], number>;
+const pc = (v: number) => Math.round(v * 100) + '%', se = (v: number) => `${v} second${v === 1 ? '' : 's'}`;
+/** in the order of the charms themselves: strength at levels 1, 2 and 3, and what that means in words */
+export const POWERS: { v: [number, number, number]; say: (v: number) => string }[] = [
+  { v: [0, 0, 0], say: () => 'An empty ring' },
+  { v: [.30, .45, .60], say: v => `Better accuracy. A near miss on the power bar is corrected by ${pc(v)}` },
+  { v: [.15, .24, .34], say: v => `Wind moves your ball ${pc(v)} less` },
+  { v: [.25, .40, .60], say: v => `Your coconuts fly ${pc(v)} faster and find rivals from further away` },
+  { v: [.35, .50, .70], say: v => `Being frozen ends ${pc(v)} sooner, and your shoes grip on ice` },
+  { v: [2, 3, 4], say: v => `Whoever knocks you down gets a shaky power bar for ${se(v)}` },
+  { v: [.04, .06, .09], say: v => `Run ${pc(v)} faster` },
+  { v: [1.5, 2.2, 3], say: v => `Land a full shot on the fairway or green for a ${v} second speed burst` },
+  { v: [.10, .16, .25], say: v => `Earn ${pc(v)} more XP` },
+  { v: [.12, .20, .30], say: v => `Crates give you better items, as if you were ${pc(v)} further behind` },
+  { v: [.20, .30, .42], say: v => `Get back up ${pc(v)} sooner after a knockdown` },
+  { v: [.10, .16, .24], say: v => `Jump ${pc(v * 2)} higher` },
+  { v: [.25, .40, .60], say: v => `Shave ice and speed bursts last ${pc(v)} longer` },
+  { v: [.35, .55, .80], say: v => `Grab crates from ${pc(v)} further away` },
+  { v: [1, 2, 3], say: v => `Your first ${v === 1 ? 'ball' : v + ' balls'} in the water each match cost${v === 1 ? 's' : ''} no stroke` },
+  { v: [.5, .8, 1.2], say: v => `Nobody can touch you for ${v} seconds longer after you get up` },
+  { v: [.07, .11, .16], say: v => `Your power bar fills ${pc(v)} slower, so it is easier to stop` },
+  { v: [.08, .13, .19], say: v => `The hole is ${pc(v)} wider for your ball` },
+  { v: [.30, .50, .80], say: v => `Windmills and twisters leave you alone, and boost strips last ${pc(v)} longer` },
+  { v: [1, 1.4, 1.8], say: v => `Slow balls curl towards the hole from ${Math.round(v * 3.281)} feet away` },
+  { v: [.25, .40, .60], say: v => `Rough takes ${pc(v)} less off your shot` },
+  { v: [.30, .45, .65], say: v => `Swings past 100 are ${pc(v)} less wild` },
+  { v: [.30, .45, .65], say: v => `Sand takes ${pc(v)} less off your shot, and slows you less` },
+  { v: [.15, .25, .35], say: v => `Your bump reaches ${pc(v)} further and rivals stay down longer` }];
+/** just the number, for the three level badges */
+export const short = (i: number, q: number) => { const v = POWERS[i].v[q - 1]; return i === 14 ? `${v} ball${v > 1 ? 's' : ''}` : i === 19 ? `${Math.round(v * 3.281)} ft` : [5, 7, 15].includes(i) ? `${v} s` : i === 11 ? pc(v * 2) : pc(v); };
+export const NONE = Object.fromEntries(PK.map(k => [k, 0])) as Perks;
+const memo = new Map<number, Perks>();
+/** the powers inside a packed bag: the last six bits are three levels, the fifteen before them three charms. The same charm twice counts once */
+export function perks(bg: number): Perks { let o = memo.get(bg); if (o) return o; if (memo.size > 64) memo.clear(); o = { ...NONE }; let c = Math.floor(bg / 64) % 32768, l = bg % 64; for (let i = 0; i < 3; i++) { const n = c % 32, q = l % 4; c = Math.floor(c / 32); l = Math.floor(l / 4); if (n > 0 && n < POWERS.length && q > 0) o[PK[n]] = Math.max(o[PK[n]], POWERS[n].v[q - 1]); } memo.set(bg, o); return o; }
