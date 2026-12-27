@@ -39,3 +39,7 @@ Frostbite Fjord (holes 19 to 27), Red Canyon (28 to 36), Neon Rooftops (37 to 45
 | Cloud Nine | Low gravity for balls and golfers; clouds bounce. Club distances stay as printed | Bounce pads, a cannon, a portal, windmills |
 
 In the code, a hole's `n` is its number across all courses and `no` is the number shown to players. Positions written `s, l` are yards along the hole and yards right of its centre line.
+
+## Minigolf
+
+The build-then-race idea was asked for as "similar to Make Way". The idea of picking pieces and building the course between rounds is shared; every piece, trap, name, model, picture, rule number and screen here was made for this game. Pieces, traps and scoring are invented: 5, 3, 2 then 1 point for finishing, 2 for the fewest hits, 1 (up to 3 a round) for each rival knocked off by your trap or ball. After four falls or nine putts with no progress a player is lifted past the obstacle.
