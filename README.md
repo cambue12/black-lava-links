@@ -50,3 +50,9 @@ Items: `WEIGHT` in `src/sim/game.ts`. Wind effect and cup: top of `src/sim/ball.
 `src/sim/pieces.ts` holds the shape of every track piece and the list of cards; `src/sim/mini.ts` is the referee (pick, build, race, scores), the ball physics, the traps and the computer players. `src/client/minimodels.ts` draws the pieces from those same shapes, and `src/client/minigolf.ts` runs the camera, controls and screens. To add a track piece, add it to `TR` and `CARDS` in `pieces.ts`; to add a trap, add a card, a case in `Track.step` and a model in `trapMesh`.
 
 Checks: `node tools/test.mjs mini`, `node tools/mini.mjs` (a match on autopilot with pictures), `node tools/minitap.mjs` (finger taps), `node tools/mininet.mjs 75` (three people with delay, one leaves, one joins late), `node tools/minisafari.mjs`. `node tools/test.mjs net` hits normal golf shots over bad connections: none may jump back or go uncounted.
+
+## Bags and gear
+
+`src/client/gear.ts` is the list of club styles, bags, head covers and charms, with how each is earned: free, from a gear box, or by a feat in `src/client/save.ts`. `src/client/bagmodels.ts` builds every one of them from shapes; `src/client/bagpage.ts` is the page where you look at and dress your bag. A gear box comes after your first hole, then every four holes, and for match wins, daily goals and new levels. A box always holds something you do not have. Gear is for looks only. To add a piece, add it to the end of its list (at most 32 in a list) and give it a case in `bagmodels.ts`.
+
+`node tools/page.mjs src/bagshot.ts out.png 1600 1000 views.json` draws picture sheets of all of it.
