@@ -43,11 +43,12 @@ const FRAG = /* glsl */`
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
 varying vec4 vTint; varying vec3 vN; varying vec3 vView;
-uniform float uFlat; uniform float uMono; uniform vec4 uFlash; uniform vec3 uSun;
+uniform float uFade; uniform float uFlat; uniform float uMono; uniform vec4 uFlash; uniform vec3 uSun;
 #ifdef USE_TEX
 uniform sampler2D map; varying vec2 vUvT;
 #endif
 void main(){
+  if(uFade>.01) { float dq=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))); if(dq<uFade) discard; }
   vec3 base=vColor.rgb;
   #ifdef USE_TEX
   base*=texture2D(map,vUvT).rgb;
@@ -97,20 +98,20 @@ void main(){
   gl_Position.xy+=n*px*2./uRes*gl_Position.w*smoothstep(0.,.25,nz);
   vec4 back=projectionMatrix*vec4(mvPosition.xyz*(1.+uZ/d),1.); gl_Position.z=back.z/back.w*gl_Position.w; // sit slightly behind the surface
 }`.replace('uniform float uWidth;', 'uniform float uWidth; uniform float uZ;');
-const INKF = `uniform vec3 uInk; void main(){ gl_FragColor=vec4(uInk,1.); }`;
+const INKF = `uniform vec3 uInk; uniform float uFade; void main(){ if(uFade>.01) { float dq=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))); if(dq<uFade) discard; } gl_FragColor=vec4(uInk,1.); }`;
 export const res = new THREE.Vector2(1, 1);
 export const shared = { time: { value: 0 }, wind: { value: new THREE.Vector2() }, sun: { value: new THREE.Color(1, 1, 1) }, blast: { value: new THREE.Vector4(0, 0, 0, 0) } };
 const mk = (o: THREE.ShaderMaterialParameters) => new THREE.ShaderMaterial(o);
 export function toonMaterial(map?: THREE.Texture | null, double = false, layer = 0, defs: Record<string, any> = {}) {
   const m = mk({ vertexShader: VERT, fragmentShader: FRAG, lights: true, vertexColors: true, side: double ? THREE.DoubleSide : THREE.FrontSide, defines: { ...(map ? { USE_TEX: '' } : {}), ...defs },
-    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, { uFlat: { value: 0 }, uMono: { value: 0 }, map: { value: null }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) } }]) }); m.uniforms.uTime = shared.time; m.uniforms.uWind = shared.wind; m.uniforms.uBlast = shared.blast; m.uniforms.uSun = shared.sun;
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, { uFade: { value: 0 }, uFlat: { value: 0 }, uMono: { value: 0 }, map: { value: null }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) } }]) }); m.uniforms.uTime = shared.time; m.uniforms.uWind = shared.wind; m.uniforms.uBlast = shared.blast; m.uniforms.uSun = shared.sun;
   if (map) { map.colorSpace = THREE.NoColorSpace; map.anisotropy = 8; m.uniforms.map.value = map; }
   if (layer) { m.polygonOffset = true; m.polygonOffsetFactor = -layer; m.polygonOffsetUnits = -layer; }
   return m;
 }
 /** outer=true draws only outside the character's own stencil, so the silhouette is thick while inner lines stay fine. */
 export function inkMaterial(width: number, outer: boolean, id: number, defs: Record<string, any> = {}) {
-  const m = mk({ vertexShader: INKV, fragmentShader: INKF, side: THREE.BackSide, defines: defs, uniforms: { uTime: shared.time, uWind: shared.wind, uWidth: { value: width }, uMin: { value: outer ? 1.2 : .5 }, uRes: { value: res }, uInk: { value: INK }, uZ: { value: outer ? .03 : .010 } } });
+  const m = mk({ vertexShader: INKV, fragmentShader: INKF, side: THREE.BackSide, defines: defs, uniforms: { uTime: shared.time, uWind: shared.wind, uWidth: { value: width }, uFade: { value: 0 }, uMin: { value: outer ? 1.2 : .5 }, uRes: { value: res }, uInk: { value: INK }, uZ: { value: outer ? .03 : .010 } } });
   if (outer) { m.stencilWrite = true; m.stencilRef = id; m.stencilFunc = THREE.NotEqualStencilFunc; m.stencilZPass = m.stencilFail = m.stencilZFail = THREE.KeepStencilOp; }
   return m;
 }
