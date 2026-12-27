@@ -50,3 +50,5 @@ Every bag, head cover, charm and club style was made up for this game and is bui
 
 ## Golfers
 All 36 golfers and their one-line descriptions are invented. They look different and stand at slightly different heights, but they all run, hit and get bumped exactly the same. Computer golfers are picked from the ones nobody in the match is using, always with a mix of people, animals, robots and oddballs.
+
+The Golden Ace and the seven legendary charms (Phoenix feather, Thunder hammer, Eagle eye, Rocket, Black hole, Treasure chest, Frozen hourglass) were invented for this game and are built in code.

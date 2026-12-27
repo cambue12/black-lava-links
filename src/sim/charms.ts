@@ -1,5 +1,5 @@
 /** What each charm does. The same table drives the referee, every player's own prediction and the words on the bag page, so they can never disagree. */
-export const PK = ['none', 'snap', 'wind', 'coco', 'thaw', 'prick', 'run', 'star', 'xp', 'luck', 'up', 'jump', 'sweet', 'key', 'duck', 'heart', 'slow', 'cup', 'gad', 'mag', 'rough', 'over', 'sand', 'bump'] as const;
+export const PK = ['none', 'snap', 'wind', 'coco', 'thaw', 'prick', 'run', 'star', 'xp', 'luck', 'up', 'jump', 'sweet', 'key', 'duck', 'heart', 'slow', 'cup', 'gad', 'mag', 'rough', 'over', 'sand', 'bump', 'phx', 'bolt', 'home', 'rocket', 'hole', 'chest', 'glass'] as const;
 export type Perks = Record<typeof PK[number], number>;
 const pc = (v: number) => Math.round(v * 100) + '%', se = (v: number) => `${v} second${v === 1 ? '' : 's'}`;
 /** in the order of the charms themselves: strength at levels 1, 2 and 3, and what that means in words */
@@ -27,9 +27,21 @@ export const POWERS: { v: [number, number, number]; say: (v: number) => string }
   { v: [.25, .40, .60], say: v => `Rough takes ${pc(v)} less off your shot` },
   { v: [.30, .45, .65], say: v => `Swings past 100 are ${pc(v)} less wild` },
   { v: [.30, .45, .65], say: v => `Sand takes ${pc(v)} less off your shot, and slows you less` },
-  { v: [.15, .25, .35], say: v => `Your bump reaches ${pc(v)} further and rivals stay down longer` }];
+  { v: [.15, .25, .35], say: v => `Your bump reaches ${pc(v)} further and rivals stay down longer` },
+  // legendary: hard to earn, and worth it
+  { v: [1, 2, 3], say: v => `The first ${v === 1 ? 'knockdown' : v + ' knockdowns'} on every hole bounce${v === 1 ? 's' : ''} back. You stay up and they go down` },
+  { v: [1, 2, 3], say: v => `Land a full shot on the green and lightning flattens the ${v === 1 ? 'rival' : v + ' rivals'} nearest the hole` },
+  { v: [2, 3.5, 5.5], say: v => `Full shots turn towards the flag in the air, ${v} degrees every second` },
+  { v: [.08, .14, .22], say: v => `Every full shot flies ${pc(v)} further` },
+  { v: [.5, .8, 1.2], say: v => `The hole is ${pc(v)} wider for your ball, and takes it faster` },
+  { v: [1, 2, 3], say: v => v === 1 ? 'Start every hole holding an item' : v === 2 ? 'Start every hole holding two items' : 'Start every hole holding two of the strongest items' },
+  { v: [.8, 1.3, 2], say: v => `Every rival is frozen for the first ${se(v)} of the hole` }];
+/** charms from here on are legendary */
+export const LEGEND = 24;
+/** the bag page lists them by what they are for */
+export const GROUPS: [string, number[]][] = [['Legendary', [24, 25, 26, 27, 28, 29, 30]], ['Shots', [1, 2, 16, 20, 21, 22]], ['Putting', [17, 19]], ['Running', [6, 7, 11, 4, 18]], ['Knockdowns', [23, 3, 5, 10, 15]], ['Items and luck', [9, 12, 13, 8, 14]]];
 /** just the number, for the three level badges */
-export const short = (i: number, q: number) => { const v = POWERS[i].v[q - 1]; return i === 14 ? `${v} ball${v > 1 ? 's' : ''}` : i === 19 ? `${Math.round(v * 3.281)} ft` : [5, 7, 15].includes(i) ? `${v} s` : i === 11 ? pc(v * 2) : pc(v); };
+export const short = (i: number, q: number) => { const v = POWERS[i].v[q - 1]; return i === 14 ? `${v} ball${v > 1 ? 's' : ''}` : i === 19 ? `${Math.round(v * 3.281)} ft` : i === 26 ? `${v}°` : i === 29 ? ['1 item', '2 items', '2 best'][q - 1] : i === 24 || i === 25 ? `×${v}` : [5, 7, 15, 30].includes(i) ? `${v} s` : i === 11 ? pc(v * 2) : pc(v); };
 export const NONE = Object.fromEntries(PK.map(k => [k, 0])) as Perks;
 const memo = new Map<number, Perks>();
 /** the powers inside a packed bag: the last six bits are three levels, the fifteen before them three charms. The same charm twice counts once */

@@ -70,3 +70,8 @@ Checks: `node tools/test.mjs mini`, `node tools/mini.mjs` (a match on autopilot 
 `src/sim/charms.ts` holds what every charm does at levels 1, 2 and 3; the rules, each player's prediction and the words on the bag page all read that one table. `WORK` in `src/client/save.ts` holds the challenge for each charm and the three counts. Charms are earned by their challenge, not from boxes. Powers never apply to computer golfers, minigolf or the daily hole, and `rules.charms: false` (the Charm powers switch) turns them off for a room.
 
 `node tools/test.mjs charms` checks every power against its words. `node tools/charmpace.mjs 0` plays 15 holes and prints how fast each challenge moves; aim for level 1 in 12 to 25 holes and level 3 in 100 to 170.
+
+## The secret club
+`src/sim/ace.ts` names it. The flight is `aceAt` in `src/sim/ball.ts`: it depends only on where the ball was, which way it was struck and how long ago, so every screen draws the same one. `smite` in `src/sim/game.ts` knocks everyone else down. The look is `src/client/gold.ts`. It opens with a code (stored only as a fingerprint) or by earning every award, winning every Tour cup and making birdie on all 54 holes. A round with a club that came from a code moves no XP, awards, cups, charms or records.
+
+`node tools/test.mjs ace` swings it at every pin on every hole. `node tools/acenet.mjs 75` has a guest use it online with lag.
