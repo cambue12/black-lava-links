@@ -1,5 +1,5 @@
 /** What each charm does. The same table drives the referee, every player's own prediction and the words on the bag page, so they can never disagree. */
-export const PK = ['none', 'snap', 'wind', 'coco', 'thaw', 'prick', 'run', 'star', 'xp', 'luck', 'up', 'jump', 'sweet', 'key', 'duck', 'heart', 'slow', 'cup', 'gad', 'mag', 'rough', 'over', 'sand', 'bump', 'phx', 'bolt', 'home', 'rocket', 'hole', 'chest', 'glass'] as const;
+export const PK = ['none', 'snap', 'wind', 'coco', 'thaw', 'prick', 'run', 'star', 'xp', 'luck', 'up', 'jump', 'sweet', 'key', 'duck', 'heart', 'slow', 'cup', 'gad', 'mag', 'rough', 'over', 'sand', 'bump', 'phx', 'bolt', 'home', 'rocket', 'hole', 'chest', 'glass', 'dragon', 'comet', 'again', 'crown', 'ward', 'midas'] as const;
 export type Perks = Record<typeof PK[number], number>;
 const pc = (v: number) => Math.round(v * 100) + '%', se = (v: number) => `${v} second${v === 1 ? '' : 's'}`;
 /** in the order of the charms themselves: strength at levels 1, 2 and 3, and what that means in words */
@@ -35,14 +35,23 @@ export const POWERS: { v: [number, number, number]; say: (v: number) => string }
   { v: [.08, .14, .22], say: v => `Every full shot flies ${pc(v)} further` },
   { v: [.5, .8, 1.2], say: v => `The hole is ${pc(v)} wider for your ball, and takes it faster` },
   { v: [1, 2, 3], say: v => v === 1 ? 'Start every hole holding an item' : v === 2 ? 'Start every hole holding two items' : 'Start every hole holding two of the strongest items' },
-  { v: [.8, 1.3, 2], say: v => `Every rival is frozen for the first ${se(v)} of the hole` }];
+  { v: [.8, 1.3, 2], say: v => `Every rival is frozen for the first ${se(v)} of the hole` },
+  // mythic: only found in boxes. Another copy makes it stronger
+  { v: [2, 3.5, 5], say: v => `Knock someone down and you catch fire for ${v} seconds: faster, unstoppable, and flattening whoever you touch` },
+  { v: [2.2, 3.2, 4.5], say: v => `Every full shot explodes where it lands and floors rivals within ${Math.round(v * 3.281)} feet` },
+  { v: [.25, .40, .60], say: v => `${pc(v)} of the time an item is still there after you use it` },
+  { v: [24, 16, 10], say: v => `Every ${v} seconds lightning strikes the rival nearest the hole` },
+  { v: [28, 18, 10], say: v => `You start every hole inside a shell, and it grows back ${v} seconds after it breaks` },
+  { v: [2, 3, 5], say: v => `Birdie or better earns ${v} extra points` }];
 /** charms from here on are legendary */
 export const LEGEND = 24;
+/** and from here on mythic: the rarest thing in the game, found only in gear boxes */
+export const MYTHIC = 31;
 /** the bag page lists them by what they are for */
-export const GROUPS: [string, number[]][] = [['Legendary', [24, 25, 26, 27, 28, 29, 30]], ['Shots', [1, 2, 16, 20, 21, 22]], ['Putting', [17, 19]], ['Running', [6, 7, 11, 4, 18]], ['Knockdowns', [23, 3, 5, 10, 15]], ['Items and luck', [9, 12, 13, 8, 14]]];
+export const GROUPS: [string, number[]][] = [['Mythic', [31, 32, 33, 34, 35, 36]], ['Legendary', [24, 25, 26, 27, 28, 29, 30]], ['Shots', [1, 2, 16, 20, 21, 22]], ['Putting', [17, 19]], ['Running', [6, 7, 11, 4, 18]], ['Knockdowns', [23, 3, 5, 10, 15]], ['Items and luck', [9, 12, 13, 8, 14]]];
 /** just the number, for the three level badges */
-export const short = (i: number, q: number) => { const v = POWERS[i].v[q - 1]; return i === 14 ? `${v} ball${v > 1 ? 's' : ''}` : i === 19 ? `${Math.round(v * 3.281)} ft` : i === 26 ? `${v}°` : i === 29 ? ['1 item', '2 items', '2 best'][q - 1] : i === 24 || i === 25 ? `×${v}` : [5, 7, 15, 30].includes(i) ? `${v} s` : i === 11 ? pc(v * 2) : pc(v); };
+export const short = (i: number, q: number) => { const v = POWERS[i].v[q - 1]; return i === 14 ? `${v} ball${v > 1 ? 's' : ''}` : i === 19 ? `${Math.round(v * 3.281)} ft` : i === 26 ? `${v}°` : i === 29 ? ['1 item', '2 items', '2 best'][q - 1] : i === 32 ? `${Math.round(v * 3.281)} ft` : i === 36 ? `+${v}` : [31, 34, 35].includes(i) ? `${v} s` : i === 24 || i === 25 ? `×${v}` : [5, 7, 15, 30].includes(i) ? `${v} s` : i === 11 ? pc(v * 2) : pc(v); };
 export const NONE = Object.fromEntries(PK.map(k => [k, 0])) as Perks;
 const memo = new Map<number, Perks>();
-/** the powers inside a packed bag: the last six bits are three levels, the fifteen before them three charms. The same charm twice counts once */
-export function perks(bg: number): Perks { let o = memo.get(bg); if (o) return o; if (memo.size > 64) memo.clear(); o = { ...NONE }; let c = Math.floor(bg / 64) % 32768, l = bg % 64; for (let i = 0; i < 3; i++) { const n = c % 32, q = l % 4; c = Math.floor(c / 32); l = Math.floor(l / 4); if (n > 0 && n < POWERS.length && q > 0) o[PK[n]] = Math.max(o[PK[n]], POWERS[n].v[q - 1]); } memo.set(bg, o); return o; }
+/** the powers inside a packed bag: the last six bits are three levels, the eighteen before them three charms. The same charm twice counts once */
+export function perks(bg: number): Perks { let o = memo.get(bg); if (o) return o; if (memo.size > 64) memo.clear(); o = { ...NONE }; let c = Math.floor(bg / 64) % 262144, l = bg % 64; for (let i = 0; i < 3; i++) { const n = c % 64, q = l % 4; c = Math.floor(c / 64); l = Math.floor(l / 4); if (n > 0 && n < POWERS.length && q > 0) o[PK[n]] = Math.max(o[PK[n]], POWERS[n].v[q - 1]); } memo.set(bg, o); return o; }

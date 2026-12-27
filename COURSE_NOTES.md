@@ -27,9 +27,9 @@ Green slopes, contours, pin positions, elevations and wind strengths are estimat
 
 Web sources: golfpass.com, breakingeighty.com, golfcoursegurus.com, midwestgolfingmagazine.com, top100golfcourses.com. No resort, tour or designer name appears in the game.
 
-## The other four courses
+## The other six courses
 
-Frostbite Fjord (holes 19 to 27), Red Canyon (28 to 36), Neon Rooftops (37 to 45) and Cloud Nine (46 to 54) are entirely made up. No real course, and no other game's course, was used as a model.
+Frostbite Fjord (holes 19 to 27), Red Canyon (28 to 36), Neon Rooftops (37 to 45), Cloud Nine (46 to 54), Stormbreak (55 to 63) and The Furnace (64 to 72) are entirely made up. No real course, and no other game's course, was used as a model.
 
 | Course | What is different underfoot | What stands on it |
 |---|---|---|
@@ -37,6 +37,8 @@ Frostbite Fjord (holes 19 to 27), Red Canyon (28 to 36), Neon Rooftops (37 to 45
 | Red Canyon | Canyons that cost a stroke, one bridge over each; red rock kicks balls | Cannons, dust devils, a windmill, a bounce pad |
 | Neon Rooftops | Roof edges are the boundary; long drops between buildings | Portals, bounce pads, boost strips, windmills |
 | Cloud Nine | Low gravity for balls and golfers; clouds bounce. Club distances stay as printed | Bounce pads, a cannon, a portal, windmills |
+| Stormbreak (Hard) | Grass stacks about half as wide, sea all round, up to twice the wind | Blowers, stone fists, bumpers, a lighthouse |
+| The Furnace (Extreme) | Narrow ledges over magma, which costs a stroke like water | Stone fists in rows, bumpers, blowers, vents |
 
 In the code, a hole's `n` is its number across all courses and `no` is the number shown to players. Positions written `s, l` are yards along the hole and yards right of its centre line.
 
@@ -52,3 +54,6 @@ Every bag, head cover, charm and club style was made up for this game and is bui
 All 36 golfers and their one-line descriptions are invented. They look different and stand at slightly different heights, but they all run, hit and get bumped exactly the same. Computer golfers are picked from the ones nobody in the match is using, always with a mix of people, animals, robots and oddballs.
 
 The Golden Ace and the seven legendary charms (Phoenix feather, Thunder hammer, Eagle eye, Rocket, Black hole, Treasure chest, Frozen hourglass) were invented for this game and are built in code.
+
+## Items, tokens and missions
+All twenty items, the six mythic charms (Dragon heart, Falling comet, Endless ring, Storm crown, Guardian pearl, Golden touch), the three kinds of box, their odds, the eighteen mission chapters and the Impossible rivals were invented for this game. Poi is a Hawaiian taro dish; here it is only something sticky to step in.

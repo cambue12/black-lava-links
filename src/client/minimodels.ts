@@ -1,6 +1,6 @@
 /** Minigolf models: every lane, wall and trap is generated here from the same shapes the rules use, so what you see is what the ball hits. Local axes: x right, y up, z back (forward is -z). */
 import * as THREE from 'three'; import { inkMaterial, shared, toonMaterial } from '../toon'; import { LOOP_R, RAIL, shape, Shape, Station } from '../sim/pieces'; import { MILL_HALF, T_ } from '../sim/mini';
-const V = THREE.Vector3; type P3 = [number, number, number];
+type P3 = [number, number, number];
 export interface MTheme { name: string; biome: 'lava' | 'snow' | 'mesa' | 'neon' | 'sky'; felt: [string, string]; slab: string; rail: string; line: string; dark: string; }
 export const MTHEMES: MTheme[] = [
   { name: 'Lagoon', biome: 'lava', felt: ['#4fc46a', '#45b660'], slab: '#e9b26c', rail: '#fff3d8', line: '#ffffff', dark: '#8c5a34' }, { name: 'Frostbite', biome: 'snow', felt: ['#5fd0c0', '#54c2b4'], slab: '#c9dcf2', rail: '#ffffff', line: '#ffffff', dark: '#6b86ae' },
@@ -76,4 +76,3 @@ export function trapMesh(t: string, v: number): TrapM {
 /** the only club you ever see here, and only yours */
 export function putterMesh(left = false) { const H = new Heap(), s = left ? -1 : 1, t = .56; const up = (y: number): [number, number, number] => [s * Math.sin(t) * y, .10 + Math.cos(t) * y, .05 + y * .06]; H.cyl(.018, 1.35, '#dfe6f2', ...up(.68), 0, -s * t).cyl(.032, .42, INKC, ...up(1.28), 0, -s * t).box(.36, .10, .12, '#b9c4d8', 0, .09, .08).box(.36, .05, .02, RED, 0, .09, .015); return H.mesh(.012); }
 export function flagMesh() { const H = new Heap(); H.cyl(.03, 2.5, WHT, 0, 1.25, 0); const g = H.mesh(.014), F = new Heap(); F.tri([0, 2.46, 0], [0, 1.82, 0], [.95, 2.14, 0], col(YEL)); F.tri([0, 2.46, .01], [.95, 2.14, .01], [0, 1.82, .01], col(YEL)); g.add(F.mesh(.02)); return g; }
-void V;

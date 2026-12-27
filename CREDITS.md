@@ -17,3 +17,5 @@ The courses, carts, scenery, gadgets, wildlife, items, sound effects and music w
 Every golfer (36), their names, clothes, faces and lines are original work made for this game with `tools/cast`. Their proportions, joints and skin weights start from the CC0 MakeHuman data listed above. No outside models, pictures or characters were used.
 
 The seagull, its sounds and its club cover are original work made for this game with `tools/cast/gull.py`.
+
+The storm and volcano scenery, the newer items and machines, the gift boxes and the mythic charms are original work made for this game with `tools/cast/things.py`.

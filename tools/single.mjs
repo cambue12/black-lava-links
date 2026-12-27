@@ -1,4 +1,0 @@
-// Packs the viewer and its models into one HTML file.
-import esbuild from 'esbuild'; import fs from 'fs'; import zlib from 'zlib';
-const js = (await esbuild.build({ entryPoints: ['src/viewer.ts'], bundle: true, write: false, format: 'iife', minify: true, target: 'es2020' })).outputFiles[0].text.replaceAll('</script', '<\\/script'); const M = {}; for (const f of fs.readdirSync('public/viewer')) if (/_lod\d|club_(driver|iron)|^(nalu|kimo|theo|mika)\.json/.test(f)) M[f] = zlib.gzipSync(fs.readFileSync('public/viewer/' + f), { level: 9 }).toString('base64');
-fs.mkdirSync('dist', { recursive: true }); const h = fs.readFileSync('viewer.html', 'utf8').replace(/<!--APP-->[\s\S]*<!--\/APP-->/, () => `<script>window.MODELS=${JSON.stringify(M)}</script>\n<script>${js}</script>`); fs.writeFileSync('dist/golfers.html', h); console.log((h.length / 1e6).toFixed(2), 'MB');
