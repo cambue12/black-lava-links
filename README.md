@@ -34,7 +34,15 @@ The browser tests expect Chrome at `/usr/bin/google-chrome`.
 | `tools` | Golfer and prop building (Blender/Python), build and tests |
 | `blender` | Editable golfers |
 
-## Rebuild the golfers
+## The golfers
+All 36 are in `tools/cast`: `stars.py` (the first four), `humans.py`, `animals.py`, `robots.py`, `odd.py`. Each is a short Python function that adds shapes, colours and a drawn face to one of four skeletons, so every swing, run and cheer works for all of them.
+
+- Change or add one: edit its function, then `python tools/cast/make.py <id>` (needs Blender's `bpy`, numpy and scikit-image). It writes `public/cast/<id>.bin` and the list in `src/sim/cast.ts`.
+- New pictures for the menus: `node tools/faces.mjs`.
+- A golfer's place in the list is what travels over the network. Reload every open page after changing the order.
+- The four skeletons and their moves are `public/pack/*.rig`, taken from `tools/rigs/*.glb` by `node tools/rigs.mjs`. The older notes below rebuild those source files; copy `<id>_0.glb` and `<id>.json` from `public/pack` to `tools/rigs/<id>.glb` and `.json` afterwards.
+
+## Rebuild the skeletons and moves
 Python 3.13 with bpy numpy scipy scikit-image numba fast-simplification cairocffi pillow:
 `bash tools/all.sh nalu kimo theo mika`, `bash tools/bake.sh nalu kimo theo mika`, `python tools/props.py`, `node tools/lod.mjs`, `node tools/pack.mjs`.
 

@@ -42,7 +42,7 @@ def build(P,c):
         g=grad(P.skull,q+J,.004);q=q+g*np.asarray(lift)[:,None];q=q+jawmove(q,e,c)
         return q
     def E(name):
-        e=dict(D);e.update(c.get('base',{}));o=dict(EX[name]);o.update(c.get('ex_'+name,{}));dx=o.pop('_dx',0);e.update(o);e['_dx']=dx;return e
+        e=dict(D);e.update(c.get('base',{}));o=dict(EX[name]);o.update(c.get('ex_'+name,{}));dx=o.pop('_dx',0);e.update(o);e['op']*=c.get('opk',1.);e['_dx']=dx;return e
     names=list(EX);es={n:E(n) for n in names}
     def add(fn,faces,col,tint=(.80,.76,.92,0)):
         """fn(e)-> Nx4 (x,z,lift)"""
@@ -64,7 +64,8 @@ def build(P,c):
         return np.array(o)
     t=np.linspace(0,2*np.pi,N,endpoint=False)
     EF={1:None}
-    for s in(1,-1):
+    st=c.get('style','anime');GL=(1,1,1,0)
+    for s in c.get('sides',(1,-1)):
         fl=(lambda f:f) 
         def eye(e): 
             x,z=outline(e,s,t,c);return x,z
@@ -88,26 +89,33 @@ def build(P,c):
             if e['arc'] is not None: w=.0050
             fl=c.get('flick',0)*np.exp(-((t-(.55 if s>0 else np.pi-.55))/.16)**2)*(0 if e['arc'] is not None else 1)
             return W(x+np.cos(t)*(w*.75)+s*fl*.9,z+np.sin(t)*w+fl*.45,.0032,e)
-        add(rim,disc(),INKC,(.9,.9,.9,0))
-        add(lambda e:W(*eye(e),.0040,e),disc(),hexc('#fffdf8'),(.90,.88,1,0))
+        if st=='led':
+            add(lambda e:W(*eye(e),.0040,e) if e['arc'] is None else W(eye(e)[0]+np.cos(t)*.004,eye(e)[1]+np.sin(t)*.0085,.0040,e),disc(),hexc(c['glow']),GL)
+            if c.get('shine',1): add(lambda e:W(*clampin(np.cos(t)*e['rx']*.26-e['rx']*.34+e['_dx']*.5,np.sin(t)*e['rz']*.2+e['rz']*.42,e),.0060,e),disc(),[1,1,1],GL)
+        elif st=='dot':
+            add(lambda e:W(eye(e)[0]+np.cos(t)*.0015,eye(e)[1]+np.sin(t)*(.0015 if e['arc'] is None else .0055),.0036,e),disc(),hexc('#1b1220'),(1,1,1,0))
+            add(lambda e:W(*clampin(np.cos(t)*e['rx']*.70+e['_dx']*.4,np.sin(t)*e['rz']*.46-e['rz']*.40,e,.006),.0050,e),disc(),hexc(c['iris'][1]),(1,1,1,0))
+            add(lambda e:W(*clampin(np.cos(t)*e['rx']*.34-e['rx']*.30+e['_dx']*.6,np.sin(t)*e['rz']*.30+e['rz']*.40,e),.0064,e),disc(),[1,1,1],(1,1,1,0));add(lambda e:W(*clampin(np.cos(t)*e['rx']*.17+e['rx']*.34+e['_dx']*.6,np.sin(t)*e['rz']*.15-e['rz']*.36,e),.0064,e),disc(),[1,1,1],(1,1,1,0))
+        if st=='anime': add(rim,disc(),INKC,(.9,.9,.9,0));add(lambda e:W(*eye(e),.0040,e),disc(),hexc(c.get('white','#fffdf8')),(.90,.88,1,0))
         def shade(e):
             x,z=eye(e)
             if e['arc'] is None: hi=min(e['rz']*e['ut'],e['top']);z=np.maximum(z,hi-.019-.10*0-(x/e['rx'])**2*.012*0)
             z=np.minimum(z,eye(e)[1]+9) ;x0,z0=eye(e)
             if e['arc'] is None: k=np.minimum(1,np.sqrt(np.maximum(0,1-np.minimum(1,np.abs(z)/(e['rz']*e['ut']))**2.5))*e['rx']/np.maximum(np.abs(x),1e-5));x=x*np.minimum(k,1)
             return W(x,z,.0047,e)
-        add(shade,disc(),hexc('#cfcbe6'),(.92,.90,1,0))
+        if st=='anime': add(shade,disc(),hexc(c.get('whiteshade','#cfcbe6')),(.92,.90,1,0))
         def circ(r,ox=0,oz=0,l=.005,ry=1.22,keep=False):
             def f(e):
                 R=e['ir']*r;x=e['ix']*-s+e['_dx']+ox*e['ir']+np.cos(t)*R;z=e['iz']+oz*e['ir']+np.sin(t)*R*ry
                 return W(*clampin(x,z,e),l,e)
             return f
-        ic=[hexc(h) for h in c['iris']]
-        add(circ(1.,l=.0053),disc(),ic[0],(.8,.8,.9,0));add(circ(.86,l=.0059),disc(),ic[1],(.8,.8,.9,0))
-        add(circ(.78,0,.50,.0062,.62),disc(),ic[0],(.8,.8,.9,0))                     # lid shadow over the top of the iris
-        add(circ(.60,0,-.42,.0065,.88),disc(),ic[2],(.85,.85,.92,0))
-        add(circ(.46,0,.04,.0071),disc(),hexc('#1b1220'),(1,1,1,0))
-        add(circ(.31,-.34,.46,.0080,1.25),disc(),[1,1,1],(1,1,1,0));add(circ(.15,.36,-.44,.0080,1.1),disc(),[1,1,1],(1,1,1,0))
+        if st=='anime':
+            ic=[hexc(h) for h in c['iris']]
+            add(circ(1.,l=.0053),disc(),ic[0],(.8,.8,.9,0));add(circ(.86,l=.0059),disc(),ic[1],(.8,.8,.9,0))
+            add(circ(.78,0,.50,.0062,.62),disc(),ic[0],(.8,.8,.9,0))                     # lid shadow over the top of the iris
+            add(circ(.60,0,-.42,.0065,.88),disc(),ic[2],(.85,.85,.92,0))
+            add(circ(.46,0,.04,.0071),disc(),hexc('#1b1220'),(1,1,1,0))
+            add(circ(.31,-.34,.46,.0080,1.25),disc(),[1,1,1],(1,1,1,0));add(circ(.15,.36,-.44,.0080,1.1),disc(),[1,1,1],(1,1,1,0))
         # dizzy spiral
         k=40;u=np.linspace(0,1,k);sf=np.array([[2*i,2*i+2,2*i+3] for i in range(k-1)]+[[2*i,2*i+3,2*i+1] for i in range(k-1)])
         def spiral(e):
@@ -115,7 +123,7 @@ def build(P,c):
             o=[]
             for q in(-1,1): o.append(np.c_[s*ex+np.cos(a)*(r+q*w)*z,ez+np.sin(a)*(r+q*w)*1.2*z,np.full(k,.0050 if z else -.004)])
             return np.stack(o,1).reshape(-1,3)
-        add(spiral,np.r_[sf,sf[:,::-1]],INKC,(1,1,1,0))
+        add(spiral,np.r_[sf,sf[:,::-1]],INKC if st!='led' else hexc(c['glow']),(1,1,1,0))
         # brow: tapered, thick
         k=9;u=np.linspace(-1,1,k);bf=np.array([[2*i,2*i+2,2*i+3] for i in range(k-1)]+[[2*i,2*i+3,2*i+1] for i in range(k-1)])
         bw=c.get('browt',.010);bl=c.get('browl',.050)
@@ -124,19 +132,19 @@ def build(P,c):
             z=ez+c.get('browz',.100)+e['bz']-.014*out**2-out*e['ba']*.045*1.0
             w=bw*(1-.75*np.clip(out,0,1)**1.5)*np.where(np.abs(u)>.99,.55,1)
             o=np.stack([np.c_[x,z-w,np.full(k,.007)],np.c_[x,z+w,np.full(k,.007)]],1).reshape(-1,3);return o
-        add(brow,np.r_[bf,bf[:,::-1]],hexc(c['brow']),(.7,.65,.8,0))
+        if c['brow']: add(brow,np.r_[bf,bf[:,::-1]],hexc(c['brow']),(.7,.65,.8,0) if st!='led' else GL)
         # crease: a fine fold above the lid
         kc=11;uc=np.linspace(-1,1,kc);cf=np.array([[2*i,2*i+2,2*i+3] for i in range(kc-1)]+[[2*i,2*i+3,2*i+1] for i in range(kc-1)])
         def crease(e):
             up=min(e['top'],e['rz']*e['ut']) if e['arc'] is None else e['rz']*.42
             x=s*ex+uc*.036+s*.004;z=ez+up+th+.0085-.016*np.abs(uc)**2.2;w=.0015*(1-np.abs(uc)**3)+.0002
             return np.stack([np.c_[x,z-w,np.full(kc,.0026)],np.c_[x,z+w,np.full(kc,.0026)]],1).reshape(-1,3)
-        add(crease,np.r_[cf,cf[:,::-1]],hexc(c['skin'])*.60,(.85,.8,.85,0))
+        if st=='anime' and c.get('crease',1): add(crease,np.r_[cf,cf[:,::-1]],hexc(c['skin'])*.60,(.85,.8,.85,0))
         # blush: soft edge by vertex colour
         def blush(e):
             x=np.cos(t)*.034;z=np.sin(t)*.019;return fill(s*c.get('bx',.118)+x,mz+.052+z+.008*e['cheek'],2,.0030)
-        sk=hexc(c['skin']);bl_=sk*.45+hexc(c.get('blush','#f0765c'))*.55;cl=np.r_[[bl_],np.tile(bl_,(N,1)),np.tile(bl_*.9+sk*.1,(N,1))]
-        add(blush,disc(),cl,c['skintint'])
+        sk=hexc(c['skin']);bl_=sk*.45+hexc((c.get('blush') or '#f0765c'))*.55;cl=np.r_[[bl_],np.tile(bl_,(N,1)),np.tile(bl_*.9+sk*.1,(N,1))]
+        if c.get('blush'): add(blush,disc(),cl,c['skintint'])
     # mouth
     M=28;h=M//2;u=np.r_[np.linspace(-1,1,h),np.linspace(1,-1,h)];up=np.r_[np.ones(h),np.zeros(h)]
     def lips(e,grow=0.,wmul=1.):
@@ -157,18 +165,18 @@ def build(P,c):
     qf=np.array(qf)
     def rimS(e):
         x,z=lips(e);g=.0040+(.0014 if e['op']>.001 else 0);nz=np.where(up>0,1,-1)*np.sqrt(np.maximum(.06,1-u*u*.94));return strip(x+u*g,mz+z+nz*g,.0030)
-    add(rimS,qf,INKC,(1,1,1,0))
+    if c.get('mouth',1): add(rimS,qf,INKC if st!='led' else hexc(c['glow']),(1,1,1,0))
     def inside(e): x,z=lips(e);return strip(x,mz+z,.0040 if e['op']>.001 else .0010)
-    add(inside,qf,hexc('#6d1f2c'),(.8,.75,.85,0))
+    if c.get('mouth',1): add(inside,qf,hexc(c.get('throat','#6d1f2c')),(.8,.75,.85,0) if st!='led' else GL)
     def tongue(e):
         x,z=lips(e);lo=z[h:][::-1];hi=z[:h];d=hi-lo;top=lo+d*.42*np.sqrt(np.maximum(0,1-(x[:h]/max(e['mw'],1e-4)/.72)**2));X=np.clip(x[:h],-.72*e['mw'],.72*e['mw']);lo2=np.interp(X,x[:h],lo)
         top=np.maximum(top,lo2);l=.0050 if e['op']>.02 else .0008;return strip(np.r_[X,X[::-1]],np.r_[mz+top,(mz+lo2)[::-1]],l)
-    add(tongue,qf,hexc('#f27f86'),(.8,.72,.85,0))
+    if c.get('mouth',1) and st!='led': add(tongue,qf,hexc(c.get('tongue','#f27f86')),(.8,.72,.85,0))
     def teeth(e):
         x,z=lips(e);lo=z[h:][::-1];hi=z[:h];d=hi-lo;k=e['teeth'];b=np.maximum(lo,hi-(min(.016,e['op']*.36) if k==1 else (9 if k==2 else 0)));X=x[:h]*.97
         l=.0058 if (e['op']>.01 and k) else .0006
         return strip(np.r_[X,X[::-1]],np.r_[mz+hi,(mz+b)[::-1]],l)
-    add(teeth,qf,hexc('#fffef9'),(.80,.78,.92,0))
+    if c.get('mouth',1) and st!='led' and c.get('teeth',1): add(teeth,qf,hexc('#fffef9'),(.80,.78,.92,0))
     # join
     V={n:[] for n in names};Fs=[];C=[];T=[];o=0
     for pos,f,col,tint in parts:

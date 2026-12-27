@@ -47,3 +47,6 @@ The build-then-race idea was asked for as "similar to Make Way". The idea of pic
 ## Bags and gear
 
 Every bag, head cover, charm and club style was made up for this game and is built in code. None copies a real maker's product, logo or pattern.
+
+## Golfers
+All 36 golfers and their one-line descriptions are invented. They look different and stand at slightly different heights, but they all run, hit and get bumped exactly the same. Computer golfers are picked from the ones nobody in the match is using, always with a mix of people, animals, robots and oddballs.

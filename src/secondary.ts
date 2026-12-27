@@ -2,8 +2,8 @@ import * as THREE from 'three';
 /** Springy hair and ponytail chains that lag behind the head and lean with the wind. Runs on fixed steps so it never depends on frame rate. */
 export class Strands {
   chains: { bone: THREE.Bone; rest: THREE.Vector3; tip: THREE.Vector3; vel: THREE.Vector3; len: number; depth: number }[] = []; acc = 0; time = 0;
-  constructor(public root: THREE.Object3D) {
-    for (const [p, n] of [['hairL', 3], ['hairR', 3], ['hairB', 3], ['tail', 4]] as const) for (let i = 1; i <= n; i++) {
+  constructor(public root: THREE.Object3D, own?: (readonly [string, number])[]) {
+    for (const [p, n] of own ?? ([['hairL', 3], ['hairR', 3], ['hairB', 3], ['tail', 4]] as const)) for (let i = 1; i <= n; i++) {
       const b = root.getObjectByName(p + i) as THREE.Bone; if (!b) continue; const next = root.getObjectByName(p + (i + 1));
       const rest = next ? next.position.clone() : b.position.clone().normalize().multiplyScalar(.09); this.chains.push({ bone: b, rest, tip: new THREE.Vector3(NaN), vel: new THREE.Vector3(), len: rest.length(), depth: i }); }
   }

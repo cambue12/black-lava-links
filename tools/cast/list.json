@@ -1,0 +1,362 @@
+{
+"nalu": {
+"id": "nalu",
+"name": "Nalu",
+"base": "nalu",
+"k": 1.0,
+"line": "Fast hands, big grin",
+"col": "#ff8fb8",
+"kind": "human",
+"head": 1.037
+},
+"kimo": {
+"id": "kimo",
+"name": "Uncle Kimo",
+"base": "kimo",
+"k": 1.02,
+"line": "Short swing, long lunch",
+"col": "#1f7fd6",
+"kind": "human",
+"head": 0.999
+},
+"theo": {
+"id": "theo",
+"name": "Theo",
+"base": "theo",
+"k": 1.0,
+"line": "Swings first, looks later",
+"col": "#2a9d6a",
+"kind": "human",
+"head": 1.138
+},
+"mika": {
+"id": "mika",
+"name": "Mika",
+"base": "mika",
+"k": 1.0,
+"line": "Textbook. Knows it.",
+"col": "#5b8def",
+"kind": "human",
+"head": 1.088
+},
+"pearl": {
+"id": "pearl",
+"name": "Pearl",
+"base": "nalu",
+"k": 0.95,
+"line": "Seventy-four. Still under par.",
+"col": "#b79be8",
+"kind": "human",
+"head": 0.985
+},
+"dez": {
+"id": "dez",
+"name": "Dez",
+"base": "theo",
+"k": 0.93,
+"line": "Kickflips the cart",
+"col": "#17b3a3",
+"kind": "human",
+"head": 1.058
+},
+"skye": {
+"id": "skye",
+"name": "Captain Skye",
+"base": "mika",
+"k": 0.98,
+"line": "Always reads the wind",
+"col": "#7a4a2c",
+"kind": "human",
+"head": 1.067
+},
+"shanks": {
+"id": "shanks",
+"name": "Sir Shanks",
+"base": "kimo",
+"k": 1.02,
+"line": "For honour! And for par!",
+"col": "#9fb0d0",
+"kind": "human",
+"head": 0.999
+},
+"roxy": {
+"id": "roxy",
+"name": "Roxy",
+"base": "nalu",
+"k": 1.0,
+"line": "Turns every round up to eleven",
+"col": "#ff3d9a",
+"kind": "human",
+"head": 1.037
+},
+"bogey": {
+"id": "bogey",
+"name": "Chef Bogey",
+"base": "kimo",
+"k": 1.0,
+"line": "Serves it hot, slices it thin",
+"col": "#e5484d",
+"kind": "human",
+"head": 0.98
+},
+"nova": {
+"id": "nova",
+"name": "Nova",
+"base": "mika",
+"k": 1.0,
+"line": "Lands it from orbit",
+"col": "#4f7df0",
+"kind": "human",
+"head": 1.088
+},
+"freya": {
+"id": "freya",
+"name": "Freya",
+"base": "theo",
+"k": 1.04,
+"line": "Raids the leaderboard",
+"col": "#e0a030",
+"kind": "human",
+"head": 1.183
+},
+"putts": {
+"id": "putts",
+"name": "Puttsworth",
+"base": "nalu",
+"k": 1.0,
+"line": "The ball goes in because he says so",
+"col": "#5b3fc8",
+"kind": "human",
+"head": 1.037
+},
+"biscuit": {
+"id": "biscuit",
+"name": "Biscuit",
+"base": "kimo",
+"k": 0.84,
+"line": "Herds the ball home",
+"col": "#f2a25a",
+"kind": "animal",
+"head": 0.823
+},
+"marmalade": {
+"id": "marmalade",
+"name": "Marmalade",
+"base": "nalu",
+"k": 0.92,
+"line": "Nine lives, one mulligan",
+"col": "#ff9a3d",
+"kind": "animal",
+"head": 0.954
+},
+"tusk": {
+"id": "tusk",
+"name": "Tusk",
+"base": "kimo",
+"k": 1.08,
+"line": "Built for the back nine",
+"col": "#8a6a7c",
+"kind": "animal",
+"head": 1.058
+},
+"juniper": {
+"id": "juniper",
+"name": "Juniper",
+"base": "nalu",
+"k": 0.9,
+"line": "Small paws, long drives",
+"col": "#c8502c",
+"kind": "animal",
+"head": 0.933
+},
+"chomps": {
+"id": "chomps",
+"name": "Chomps",
+"base": "theo",
+"k": 0.98,
+"line": "All smiles until the scorecard",
+"col": "#4fae5a",
+"kind": "animal",
+"head": 1.115
+},
+"flo": {
+"id": "flo",
+"name": "Flo",
+"base": "mika",
+"k": 1.04,
+"line": "Putts better on one leg",
+"col": "#ff7fb0",
+"kind": "animal",
+"head": 1.132
+},
+"puddles": {
+"id": "puddles",
+"name": "Puddles",
+"base": "kimo",
+"k": 0.86,
+"line": "Loves a water hazard",
+"col": "#7ac943",
+"kind": "animal",
+"head": 0.843
+},
+"pebble": {
+"id": "pebble",
+"name": "Pebble",
+"base": "kimo",
+"k": 0.84,
+"line": "Dressed for the clubhouse",
+"col": "#2c3560",
+"kind": "animal",
+"head": 0.823
+},
+"clover": {
+"id": "clover",
+"name": "Clover",
+"base": "nalu",
+"k": 0.92,
+"line": "Two bounces and it\u2019s in",
+"col": "#f2b8d0",
+"kind": "animal",
+"head": 0.954
+},
+"grizz": {
+"id": "grizz",
+"name": "Grizz",
+"base": "kimo",
+"k": 1.14,
+"line": "Gentle until the tee box",
+"col": "#8a5a36",
+"kind": "animal",
+"head": 1.117
+},
+"mako": {
+"id": "mako",
+"name": "Mako",
+"base": "theo",
+"k": 0.98,
+"line": "Smells a birdie from a mile off",
+"col": "#5f8fb8",
+"kind": "animal",
+"head": 1.115
+},
+"bo": {
+"id": "bo",
+"name": "B0-G3Y",
+"base": "kimo",
+"k": 0.96,
+"line": "Has never made a bogey. Records deleted.",
+"col": "#ff8a3d",
+"kind": "robot",
+"head": 0.941
+},
+"volt": {
+"id": "volt",
+"name": "Volt",
+"base": "mika",
+"k": 1.02,
+"line": "Zero to sixty in one waggle",
+"col": "#2a2f5a",
+"kind": "robot",
+"head": 1.11
+},
+"rusty": {
+"id": "rusty",
+"name": "Rusty",
+"base": "nalu",
+"k": 0.92,
+"line": "Wound up and ready",
+"col": "#d9483b",
+"kind": "robot",
+"head": 0.954
+},
+"mo": {
+"id": "mo",
+"name": "Mo",
+"base": "theo",
+"k": 0.98,
+"line": "Cuts the fairway as he goes",
+"col": "#3f9a4a",
+"kind": "robot",
+"head": 1.115
+},
+"zorp": {
+"id": "zorp",
+"name": "Zorp",
+"base": "mika",
+"k": 0.96,
+"line": "Came for the greens",
+"col": "#8ef05a",
+"kind": "odd",
+"head": 1.045
+},
+"slice": {
+"id": "slice",
+"name": "Count Slice",
+"base": "theo",
+"k": 0.97,
+"line": "Night golf only",
+"col": "#5a2a7a",
+"kind": "odd",
+"head": 1.103
+},
+"spike": {
+"id": "spike",
+"name": "Spike",
+"base": "kimo",
+"k": 0.94,
+"line": "Do not hug after a birdie",
+"col": "#58a84a",
+"kind": "odd",
+"head": 0.921
+},
+"rexy": {
+"id": "rexy",
+"name": "Rexy",
+"base": "kimo",
+"k": 1.05,
+"line": "Half dinosaur, half warranty",
+"col": "#2f9aa8",
+"kind": "odd",
+"head": 1.029
+},
+"floe": {
+"id": "floe",
+"name": "Floe",
+"base": "kimo",
+"k": 1.1,
+"line": "Chips from the cold side",
+"col": "#a8e4fa",
+"kind": "odd",
+"head": 1.078
+},
+"bones": {
+"id": "bones",
+"name": "Bones",
+"base": "theo",
+"k": 0.98,
+"line": "Rattles on every backswing",
+"col": "#3a3550",
+"kind": "odd",
+"head": 1.115
+},
+"ember": {
+"id": "ember",
+"name": "Ember",
+"base": "nalu",
+"k": 0.94,
+"line": "Blows on every putt",
+"col": "#e5484d",
+"kind": "odd",
+"head": 0.975
+},
+"lottie": {
+"id": "lottie",
+"name": "Lottie",
+"base": "nalu",
+"k": 0.9,
+"line": "Grows back her confidence",
+"col": "#ffb8d2",
+"kind": "odd",
+"head": 0.933
+}
+}
